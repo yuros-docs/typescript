@@ -1,2 +1,2 @@
-# playwright
-documentation playwright language assigned by class b
+# typescript
+documentation typescript language assigned by class b
