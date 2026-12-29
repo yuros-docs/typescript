@@ -1,0 +1,66 @@
+---
+date: 2026-12-24T09:00:00+07:00
+title: TS Type Inference
+group: TypeScript 
+sorts: 12
+terms: "programing"
+owner: Salsa Amanatussaadah 
+description: Penjelasan TS Type Inference dalam bahasa Indonesia beserta contoh kode
+---
+
+## General
+Type inference adalah kemampuan TypeScript menebak tipe secara otomatis dari nilai dan konteks, tanpa anotasi. Anotasi manual tetap disarankan untuk parameter fungsi, API publik, tipe yang kompleks, dan array atau objek kosong.
+
+## Attribute
+Contain attribute of documentation
+## Example
+
+Conain of example of code
+
+###  code snipet 1 Inferensi variabel
+let kota = "Bandung";   // string
+let jumlah = 10;        // number
+// jumlah = "sepuluh";  // ERROR
+
+###  code snipet 2
+Inferensi nilai kembalian fungsi
+function tambah(a: number, b: number) {
+  return a + b;          // hasil disimpulkan number
+}
+
+const total = tambah(2, 3);
+
+###  code snipet 3 Contextual typing pada callback
+const buah = ["apel", "mangga"];
+const panjang = buah.map((b) => b.length);   // b: string, panjang: number[]
+
+###  code snipet 4 Best common type
+const campur = [1, "dua", true];   // (string | number | boolean)[]
+
+###  code snipet 5 Inferensi pada objek
+const buku = {
+  judul: "Belajar TS",
+  penulis: { nama: "Andi" },
+};
+
+buku.penulis.nama.toUpperCase();
+// buku.tahun;   // ERROR: properti tidak ada
+
+## Security and Privacy
+Data dari JSON.parse bertipe any, jadi beri tipe unknown lalu validasi.
+
+## Technical Summary
+Compiler menyimpulkan tipe dari nilai dan konteks
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- w3school 
