@@ -2,9 +2,9 @@
 date: 2026-12-24T09:00:00+00:00
 title: "arrays"
 group: "typescript"
-sorts: 1
+sorts: 3
 terms: "programing"
-owner: aniisatushsofiyah
+owner: "aniisatushshofiyah"
 description: "rangkuman special types"
 ---
 
@@ -95,8 +95,5 @@ Contain of compability of subject to another technology, using table for this ki
 
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1https://www.w3schools.com/typescript/typescript_arrays.php
-- ref 2
-
-
-Jelaskan
+- ref 1
+- W3Schools. (n.d.). TypeScript Arrays. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_arrays.php
