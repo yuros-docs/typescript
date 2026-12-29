@@ -1,0 +1,87 @@
+---
+date: 2026-12-24T09:00:00+07:00
+title: "TS tooling"
+group: TypeScript 
+sorts: 7
+terms: "programing"
+owner: Salsa Amanatussaadah 
+description: Penjelasan TS Tooling dalam bahasa Indonesia beserta contoh kode
+---
+
+## General
+Tooling adalah alat bantu yang dipakai saat mengembangkan proyek TypeScript:
+
+tsc: compiler yang memeriksa tipe dan mengubah TypeScript menjadi JavaScript.
+ESLint: mencari potensi bug dan pelanggaran aturan kode.
+Prettier: merapikan format kode secara otomatis.
+Editor (misalnya VS Code): menyediakan autocomplete dan penanda error.
+Build tool (misalnya Vite atau webpack): membundel aplikasi.
+
+## Attribute
+ tsc, ESLint, Prettier, editor, build toolyang digunakan sebagai fitur uta di TS Tooling
+
+## Example
+berikut 5 contoh kode untuk TS Tooling
+
+###  code snipet 1 Memasang dan memakai compiler
+npm install --save-dev typescript
+npx tsc --init      # membuat tsconfig.json
+npx tsc             # kompilasi proyek
+
+###  code snipet 2
+Watch mode dan cek tipe saja
+npx tsc --watch     # kompilasi ulang setiap file berubah
+npx tsc --noEmit    # hanya cek tipe, tanpa membuat file .js
+
+###  code snipet 3 Memasang ESLint untuk TypeScript
+npm install --save-dev eslint @eslint/js typescript-eslint
+
+// eslint.config.mjs (format konfigurasi terbaru)
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+
+export default tseslint.config(
+  js.configs.recommended,
+  ...tseslint.configs.recommended
+);
+
+###  code snipet 4 Konfigurasi Prettier
+npm install --save-dev prettier eslint-config-prettier
+
+{
+  "semi": true,
+  "singleQuote": false,
+  "tabWidth": 2
+}
+Simpan konfigurasi JSON di atas sebagai .prettierrc. Paket eslint-config-prettier mematikan aturan ESLint yang bentrok dengan Prettier.
+
+###  code snipet 5 Script di package.json
+{
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  }
+}
+
+## Security and Privacy
+Alat pengembangan dipasang sebagai devDependencies. Periksa paket dan ekstensi editor sebelum dipasang, lalu cek dengan npm audit.
+
+## Technical Summary
+Compiler memeriksa tipe, ESLint memeriksa aturan kode, Prettier merapikan format.
+
+## Spesifications
+
+## Compability
+
+| Teknologi| keterangan| 
+|------|------|
+| VS code| Dukungan TypeScript bawaan|
+| ESLint (typescript-eslint| memakai TypeScript 6|
+| Vite|Membundel TypeScript, cek tipe tetap lewat tsc|
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- W3Schools 
