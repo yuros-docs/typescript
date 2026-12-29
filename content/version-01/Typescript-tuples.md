@@ -2,10 +2,10 @@
 date: 2026-12-24T09:00:00+00:00
 title: "tuples"
 group: "typescript"
-sorts: 1
+sorts: 4
 terms: "programing"
-owner: "aniisatushshofiyah
-description: "rangkuman special types"
+owner: "aniisatushshofiyah"
+description: "rangkuman tuples"
 ---
 
 ## General
@@ -91,8 +91,5 @@ Contain of compability of subject to another technology, using table for this ki
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1https://www.w3schools.com/typescript/typescript_tuples.php
-- ref 2
-
-
-Jelaskan
+- ref 1
+- W3Schools. (n.d.). TypeScript Tuples. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_tuples.php
