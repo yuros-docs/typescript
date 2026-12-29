@@ -1,0 +1,101 @@
+---
+date: 2026-12-24T09:00:00+07:00
+title: guards.types
+group: TypeScript 
+sorts: 9
+terms: "programing"
+owner: Salsa Amanatussaadah 
+description: Penjelasan TS Type Guards dalam bahasa Indonesia beserta contoh kode
+
+---
+
+## General
+Type guard adalah pengecekan saat program berjalan yang membuat TypeScript mempersempit (narrowing) tipe sebuah variabel di dalam blok tertentu. Caranya: typeof, instanceof, operator in, discriminated union, type predicate (x is T), dan assertion function (asserts).
+
+## Attribute
+typeof, instanceof, in, is, asserts adalah fitur utama dari guards types ini
+
+## Example
+berikut 5 contoh kode untuk TS type Guards 
+
+###  code snipet 1 typeof untuk tipe primitif
+function tampil(nilai: string | number): string {
+  if (typeof nilai === "string") {
+    return nilai.toUpperCase();
+  }
+  return nilai.toFixed(2);
+}
+
+
+###  code snipet 2 instanceof untuk objek dari class
+class Mobil {
+  klakson() { return "Tin!"; }
+}
+class Sepeda {
+  bel() { return "Kring!"; }
+}
+
+function bunyi(k: Mobil | Sepeda) {
+  return k instanceof Mobil ? k.klakson() : k.bel();
+}
+
+
+###  code snipet 3 Operator in
+type Ikan = { berenang: () => void };
+type Burung = { terbang: () => void };
+
+function gerak(h: Ikan | Burung) {
+  if ("berenang" in h) {
+    h.berenang();
+  } else {
+    h.terbang();
+  }
+}
+
+
+###  code snipet 4 Discriminated union
+type Bangun =
+  | { jenis: "lingkaran"; r: number }
+  | { jenis: "persegi"; sisi: number };
+
+function luas(b: Bangun): number {
+  switch (b.jenis) {
+    case "lingkaran":
+      return Math.PI * b.r ** 2;
+    case "persegi":
+      return b.sisi ** 2;
+  }
+}
+
+
+###  code snipet 5 Type predicate buatan sendiri
+function isString(x: unknown): x is string {
+  return typeof x === "string";
+}
+
+const data: unknown[] = [1, "dua", "tiga"];
+const teks: string[] = data.filter(isString);
+
+
+## Security and Privacy
+Pakai type guard untuk memvalidasi data dari luar. Type predicate dipercaya begitu saja oleh compiler, jadi logikanya harus benar.
+
+## Technical Summary
+Pengecekan berjalan saat program dijalankan dan mempersempit tipe di dalam blok.
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+| Teknologi| keterangan| 
+|------|------|
+| JavaScript| typeof, instanceof, dan in adalah operator JavaScript|
+| REST API| untuk memeriksa bentuk respons|
+| Node.js| untuk memeriksa request|
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- W3school 
