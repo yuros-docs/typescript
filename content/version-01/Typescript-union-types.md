@@ -1,10 +1,10 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "union-tyoes"
+title: "union-types"
 group: "typescript"
-sorts: 1
+sorts: 8
 terms: "programing"
-owner: "aniisatushsofiyah"
+owner: "aniisatushshofiyah"
 description: "rangkuman special types"
 ---
 
@@ -53,28 +53,19 @@ Contain attribute of documentation
 Conain of example of code
 
 ###  code snipet 1
-function cetakId(id: string | number): void {
-  console.log(`ID: ${id}`);
-}
+none
 
 ###  code snipet 2
-function formatNilai(nilai: string | number): string {
-  if (typeof nilai === "number") {
-    return nilai.toFixed(2);
-  }
-  return nilai.trim();
-}
+none
 
 ###  code snipet 3
-const campuran: (string | number)[] = ["Halo", 2026, "TS"];
+none 
 
 ###  code snipet 4
-type Tema = "terang" | "gelap";
-let temaDipilih: Tema = "gelap";
+none
 
 ###  code snipet 5
-type Tema = "terang" | "gelap";
-let temaDipilih: Tema = "gelap";
+none
 
 ## Security and Privacy
 
@@ -95,8 +86,8 @@ Contain of compability of subject to another technology, using table for this ki
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1https://www.w3schools.com/typescript/typescript_union_types.php
-- ref 2
+- ref 1
+- W3Schools. (n.d.). TypeScript Union Types. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_union_types.php
 
 
-Jelaskan
+
