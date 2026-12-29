@@ -40,26 +40,20 @@ Contain attribute of documentation
 Conain of example of code
 
 ###  code snipet 1
-let namaBahasa: string = "TypeScript";
-
+Menjelaskan penulisan variabel teks dengan tipe string yang ditentukan secara langsung di TypeScript.
 
 ###  code snipet 2
-let versi: number = 5;
-let aktif: boolean = true;
+Memperlihatkan pembuatan beberapa variabel sekaligus memakai tipe number dan boolean secara eksplisit.
 
 
 ###  code snipet 3
-let salam = "Halo Dunia"; // TypeScript menyimpulkan tipe ini sebagai string
-
+Menggambarkan bagaimana TypeScript menebak tipe string sendiri dari nilai teks yang diberikan
 
 ###  code snipet 4
-let total = 15 + 25; // TypeScript menyimpulkan tipe ini sebagai number
-
+Menguraikan penyimpulan tipe number secara otomatis dari hasil hitungan angka
 
 ###  code snipet 5
-let kotaEksplisit: string = "Tangerang";
-let kotaInferensi = "Jakarta"; // otomatis string
-
+Membandingkan cara menulis tipe secara tegas dengan cara membiarkan TypeScript menebaknya sendiri pada data kota
 
 ## Security and Privacy
 
