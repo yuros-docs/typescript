@@ -2,10 +2,10 @@
 date: 2026-12-24T09:00:00+00:00
 title: "casting"
 group: "typescript"
-sorts: 1
+sorts: 10
 terms: "programing"
 owner: aniisatushsofiyah
-description: "rangkuman special types"
+description: "rangkuman casting"
 ---
 
 ## General
@@ -43,30 +43,21 @@ Contain attribute of documentation
 Conain of example of code
 
 ###  code snipet 1
-let nilaiTidakPasti: unknown = "Halo TypeScript";
-let panjangTeks: number = (nilaiTidakPasti as string).length;
+none
 
 ###  code snipet 2
-let inputData: any = "12345";
-let teksAngka: string = <string>inputData;
+none
 
 ###  code snipet 3
-interface Pengguna {
-  nama: string;
-}
-const respons: unknown = { nama: "Rizky" };
-const pengguna = respons as Pengguna;
+none
 
 ###  code snipet 4
-const elemenInput = document.getElementById("username") as HTMLInputElement | null;
-
+none
 ###  code snipet 5
-let angkaAwal: number = 42;
-let paksaString = angkaAwal as unknown as string;
+none
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+none
 
 ## Technical Summary
 Contain of information about tecnical things
@@ -83,8 +74,5 @@ Contain of compability of subject to another technology, using table for this ki
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1https://www.w3schools.com/typescript/typescript_casting.php
-- ref 2
-
-
-Jelaskan
+- ref 1
+- W3Schools. (n.d.). TypeScript Casting. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_casting.php
