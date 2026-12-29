@@ -1,3 +1,14 @@
+---
+date: 2026-12-24T09:00:00+00:00
+title: "arrays"
+group: "typescript"
+sorts: 1
+terms: "programing"
+owner: aniisatushsofiyah
+description: "rangkuman special types"
+---
+
+## General
 # TypeScript: Special Types
 
 ## any
@@ -37,20 +48,55 @@ Jika `strictNullChecks` aktif, keduanya tidak bisa asal dimasukkan ke tipe lain.
 let nama: string | null = null;
 ```
 
-contoh 
+## Attribute
+Contain attribute of documentation
+## Example
+
+Conain of example of code
+
+###  code snipet 1
 let dataBebas: any = 100;
 dataBebas = "sekarang jadi teks";
 
+###  code snipet 2
 let masukan: unknown = "Belajar TS";
 if (typeof masukan === "string") {
-  console.log(masukan.toUpperCase());
+
+###  code snipet 3
+console.log(masukan.toUpperCase());
 }
 
+
+###  code snipet 4
 function lemparError(pesan: string): never {
   throw new Error(pesan);
 }
 
+###  code snipet 5
 let nilaiKosong: undefined = undefined;
 
-let dataNull: null = null;
+## Security and Privacy
 
+Contain of information about security and privacy
+
+## Technical Summary
+Contain of information about tecnical things
+
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+
+list of reference for documentation compilation, Use APA Style of citation
+- ref 1https://www.w3schools.com/typescript/typescript_arrays.php
+- ref 2
+
+
+Jelaskan
