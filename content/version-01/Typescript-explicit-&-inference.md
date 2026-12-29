@@ -12,89 +12,81 @@ description: "rangkuman explicit inference"
 Dalam TypeScript, Special Types adalah tipe data khusus yang tidak merujuk pada satu jenis nilai konkret seperti string, number, atau boolean, melainkan mewakili kondisi tertentu dalam sistem pengecekan tipe (type checking). 
 
 ## Attribute
-Contain attribute of documentation
+none
+
 ## Example
+Setiap snippet berdiri sendiri.
 
-Conain of example of code
-
-###  code snipet 1
-let nilaiAcak: any = "Halo TypeScript";
-nilaiAcak = 42;
-nilaiAcak = true;
+###  code snipet 1 explicit type
+let nama: string = "Ani";
+let umur: number = 21;
+let aktif: boolean = true;
+let hobi: string[] = ["membaca", "menulis"];
 
 console.log(nilaiAcak);
 
 
-###  code snipet 2
-let masukan: unknown = "Belajar TypeScript";
+###  code snipet 2 type inference
+let kota = "Jakarta";    // string
+let nilai = 90;          // number
+let angka = [1, 2, 3];   // number[]
 
-if (typeof masukan === "string") {
-  console.log(masukan.toUpperCase());
+
+###  code snipet 3 parameter dan return type pada function
+function tambah(a: number, b: number): number {
+  return a + b;
 }
 
-
-###  code snipet 3
-function hentikanProses(pesan: string): never {
-  throw new Error(pesan);
-}
-
-type Bentuk = "persegi" | "lingkaran";
-
-function hitungLuas(bentuk: Bentuk): number {
-  switch (bentuk) {
-    case "persegi":
-      return 16;
-    case "lingkaran":
-      return 78.5;
-    default:
-      const tidakTerduga: never = bentuk;
-      return tidakTerduga;
-  }
-}
-
-
-###  code snipet 4
-let dataKosong: null = null;
-let statusAwal: undefined = undefined;
-let namaPengguna: string | null = null;
+###  code snipet 4 error karena tipe tidak cocok
+let skor = 80;       // number
+skor = "delapan";    // Error: string tidak bisa dimasukkan ke number
 
 namaPengguna = "Aniisa";
 console.log(dataKosong, statusAwal, namaPengguna);
 
 
-###  code snipet 5
-// Explicit Type
-let judulModul: string = "Special Types";
+###  code snipet 5 inference menghasilkan any
+interface User {
+  nama: string;
+}
 
-// Type Inference (otomatis disimpulkan sebagai number)
-let jumlahSnippet = 5;
-
-// Type Inference pada variabel tanpa nilai awal (disimpulkan sebagai any)
-let nilaiSementara;
-nilaiSementara = "teks";
-nilaiSementara = 100;
-
-console.log(judulModul, jumlahSnippet, nilaiSementara);
+const mentah = JSON.parse('{"nama":"Ani"}');        // any
+const user: User = JSON.parse('{"nama":"Ani"}');    // dianggap User, isinya tidak diperiksa
 
 
 ## Security and Privacy
+1. any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan.
 
-Contain of information about security and privacy
+2. Anotasi tipe tidak memvalidasi data dari luar (API, form, file). Periksa isinya saat program berjalan, misalnya dengan type guard.
+
+3. Tipe bukan pengaman data pribadi. Data sensitif tetap perlu kontrol akses dan enkripsi.
 
 ## Technical Summary
-Contain of information about tecnical things
+1.Pengecekan tipe terjadi saat kompilasi. Anotasi tipe dihapus pada hasil JavaScript.
+
+2. Gunakan inference untuk variabel yang langsung diberi nilai dan tipenya sudah jelas.
 
 
-## Spesifications
+## Specifications
 
-Contain of information about technology spesification
+| Spesifikasi | Keterangan |
+|---|---|
+| Bahasa | TypeScript |
+| Ekstensi file | `.ts`, `.tsx` |
+| Sintaks explicit type | `let nama: string = "Ani";` |
+| Sintaks type inference | `let nama = "Ani";` |
+| Sintaks function | `function f(a: number): number` |
+| Waktu pengecekan tipe | Saat kompilasi |
+| Compiler | `tsc` |
+| File konfigurasi | `tsconfig.json` |
+| Opsi terkait | `strict`, `noImplicitAny` |
+| Batasan | `noImplicitAny` tidak melaporkan `any` dari `JSON.parse` |
+
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+none
 
 ## Reference
-
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
 - W3Schools. (n.d.). TypeScript Explicit and Inference. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_explicit_inference.php
