@@ -5,7 +5,7 @@ group: "typescript"
 sorts: 8
 terms: "programing"
 owner: "aniisatushshofiyah"
-description: "rangkuman special types"
+description: "rangkuman union types"
 ---
 
 ## General
