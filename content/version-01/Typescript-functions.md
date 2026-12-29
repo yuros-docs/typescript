@@ -1,3 +1,14 @@
+---
+date: 2026-12-24T09:00:00+00:00
+title: "functions"
+group: "typescript"
+sorts: 1
+terms: "programing"
+owner: aniisatushsofiyah
+description: "rangkuman special types"
+---
+
+## General
 # TypeScript: Functions
 
 ## Return Type
@@ -72,23 +83,57 @@ type Negate = (value: number) => number;
 const negateFunction: Negate = (value) => value * -1;
 ```
 
-contoh 
+## Attribute
+Contain attribute of documentation
+## Example
+
+Conain of example of code
+
+###  code snipet 1
 function tambah(a: number, b: number): number {
   return a + b;
 }
 
+###  code snipet 2
 function sapa(nama: string): void {
   console.log(`Halo, ${nama}!`);
 }
 
+###  code snipet 3
 function perkenalkan(nama: string, gelar?: string): string {
   return gelar ? `${nama}, ${gelar}` : nama;
 }
 
+###  code snipet 4
 function hitungDiskon(harga: number, diskon: number = 0.1): number {
   return harga - harga * diskon;
 }
 
+###  code snipet 5
 type OperasiHitung = (x: number, y: number) => number;
 const kali: OperasiHitung = (x, y) => x * y;
 
+## Security and Privacy
+
+Contain of information about security and privacy
+
+## Technical Summary
+Contain of information about tecnical things
+
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- ref 1https://www.w3schools.com/typescript/typescript_functions.php
+- ref 2
+
+
+Jelaskan
