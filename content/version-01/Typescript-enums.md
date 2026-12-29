@@ -1,3 +1,14 @@
+---
+date: 2026-12-24T09:00:00+00:00
+title: "enums"
+group: "typescript"
+sorts: 1
+terms: "programing"
+owner: "aniisatushshofiyah"
+description: "rangkuman special types"
+---
+
+## General
 # TypeScript: Enums
 
 ## Pengertian
@@ -38,7 +49,13 @@ warna = "BIRU"; // Error
 
 Sebaiknya jangan mencampur nilai angka dan teks dalam satu enum.
 
-contoh 
+## Attribute
+Contain attribute of documentation
+## Example
+
+Conain of example of code
+
+###  code snipet 1
 enum Arah {
   Utara,
   Timur,
@@ -47,23 +64,54 @@ enum Arah {
 }
 let arahJalan: Arah = Arah.Timur; // 1
 
+
+###  code snipet 2
 enum StatusKode {
   Sukses = 200,
   TidakDitemukan = 404,
   KesalahanServer = 500
 }
 
+###  code snipet 3
 enum Peran {
   Admin = "ADMIN",
   Editor = "EDITOR",
   Pengunjung = "GUEST"
 }
 
+###  code snipet 4
 const peranAktif: Peran = Peran.Editor;
 console.log(peranAktif); // "EDITOR"
 
+###  code snipet 5
 enum Level {
   Rendah = 1,
   Tinggi = 2
 }
 console.log(Level[1]); // "Rendah"
+
+## Security and Privacy
+
+Contain of information about security and privacy
+
+## Technical Summary
+Contain of information about tecnical things
+
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- ref 1https://www.w3schools.com/typescript/typescript_enums.php
+- ref 2
+
+
+Jelaskan
+
