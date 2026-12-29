@@ -5,7 +5,7 @@ group: "typescript"
 sorts: 1
 terms: "programing"
 owner: "aniisatushshofiyah"
-description: "rangkuman special types"
+description: "rangkuman explicit inference"
 ---
 
 ## General
