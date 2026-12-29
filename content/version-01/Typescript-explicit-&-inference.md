@@ -18,68 +18,63 @@ Contain attribute of documentation
 Conain of example of code
 
 ###  code snipet 1
-// Explicit type: any
-let data: any = "Halo TypeScript";
-data = 100;       // Valid, tidak ada error
-data = true;      // Valid, tidak ada error
+let nilaiAcak: any = "Halo TypeScript";
+nilaiAcak = 42;
+nilaiAcak = true;
 
-// Tidak ada peringatan saat memanggil properti/method yang mungkin tidak ada
-// data.methodYangTidakAda(); // Bisa menyebabkan error saat runtime
+console.log(nilaiAcak);
 
 
 ###  code snipet 2
-let input: unknown = "Belajar TypeScript";
+let masukan: unknown = "Belajar TypeScript";
 
-// input.toUpperCase(); // Error! Tidak bisa langsung digunakan
-
-if (typeof input === "string") {
-  // Aman digunakan setelah type narrowing
-  console.log(input.toUpperCase()); // Output: BELAJAR TYPESCRIPT
+if (typeof masukan === "string") {
+  console.log(masukan.toUpperCase());
 }
 
 
 ###  code snipet 3
-// Explicit return type: never
-function throwError(message: string): never {
-  throw new Error(message);
+function hentikanProses(pesan: string): never {
+  throw new Error(pesan);
 }
 
-// Type Inference: variabel di dalam kondisi yang mustahil
-function checkValue(x: string | number) {
-  if (typeof x === "string") {
-    return x.length;
-  } else if (typeof x === "number") {
-    return x.toFixed(2);
-  } else {
-    // TypeScript otomatis menyimpulkan x bertipe 'never'
-    const unreachable: never = x;
-    return unreachable;
+type Bentuk = "persegi" | "lingkaran";
+
+function hitungLuas(bentuk: Bentuk): number {
+  switch (bentuk) {
+    case "persegi":
+      return 16;
+    case "lingkaran":
+      return 78.5;
+    default:
+      const tidakTerduga: never = bentuk;
+      return tidakTerduga;
   }
 }
 
 
 ###  code snipet 4
-// Explicit type
-let kosong: null = null;
-let belumAda: undefined = undefined;
+let dataKosong: null = null;
+let statusAwal: undefined = undefined;
+let namaPengguna: string | null = null;
 
-// Sering digunakan bersama Union Type
-let namaUser: string | null = null;
-namaUser = "Aniisa";
+namaPengguna = "Aniisa";
+console.log(dataKosong, statusAwal, namaPengguna);
 
 
 ###  code snipet 5
-// Explicit Type (tipe ditulis langsung)
-let greeting: string = "Selamat pagi";
+// Explicit Type
+let judulModul: string = "Special Types";
 
-// Type Inference (TypeScript menebak tipenya sebagai 'number')
-let score = 95;
-// score = "seratus"; // Error! Type 'string' is not assignable to type 'number'
+// Type Inference (otomatis disimpulkan sebagai number)
+let jumlahSnippet = 5;
 
-// Hati-hati: variabel tanpa nilai awal dan tanpa anotasi akan diinferensi sebagai 'any'
-let bebas;
-bebas = "teks";
-bebas = 123;
+// Type Inference pada variabel tanpa nilai awal (disimpulkan sebagai any)
+let nilaiSementara;
+nilaiSementara = "teks";
+nilaiSementara = 100;
+
+console.log(judulModul, jumlahSnippet, nilaiSementara);
 
 
 ## Security and Privacy
