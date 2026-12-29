@@ -1,63 +1,30 @@
-# TypeScript: Utility Types
+---
+date: 2026-12-24T09:00:00+00:00
+title: "utility-types"
+group: "typescript"
+sorts: 1
+terms: "programing"
+owner: "aniisatushshofiyah"
+description: "rangkuman special types"
+---
 
-## Pengertian
-Tipe bawaan untuk membuat tipe baru dari tipe yang sudah ada.
+## General
 
-```ts
-interface User {
-  nama: string;
-  umur: number;
-  kota?: string;
-}
-```
 
-## Partial, Required, Readonly
+## Attribute
+Contain attribute of documentation
+## Example
 
-```ts
-const a: Partial<User> = {}; // semua opsional
-const b: Required<User> = { nama: "Ani", umur: 20, kota: "Solo" };
-const c: Readonly<User> = { nama: "Budi", umur: 21 };
-c.nama = "Edi"; // Error
-```
+Conain of example of code
 
-## Pick & Omit
-
-```ts
-const d: Pick<User, "nama"> = { nama: "Ani" };   // ambil nama
-const e: Omit<User, "umur"> = { nama: "Budi" };  // buang umur
-```
-
-## Record
-Menentukan tipe key dan value.
-
-```ts
-const nilai: Record<string, number> = { Budi: 90 };
-```
-
-## Exclude
-Membuang tipe dari union.
-
-```ts
-type Data = string | number | boolean;
-const f: Exclude<Data, string> = true;
-```
-
-## ReturnType & Parameters
-Mengambil tipe hasil dan tipe parameter sebuah function.
-
-```ts
-type Fn = (id: number) => string;
-const hasil: ReturnType<Fn> = "ok";
-const argumen: Parameters<Fn> = [1];
-```
-
-contoh 
+###  code snipet 1
 interface Tugas {
   judul: string;
   selesai: boolean;
 }
 const pembaruanTugas: Partial<Tugas> = { selesai: true };
 
+###  code snipet 2
 interface Profil {
   nama?: string;
   email?: string;
@@ -67,12 +34,14 @@ const profilLengkap: Required<Profil> = {
   email: "nadia@contoh.com"
 };
 
+###  code snipet 3
 interface Titik {
   x: number;
   y: number;
 }
 const titikTetap: Readonly<Titik> = { x: 5, y: 10 };
 
+###  code snipet 4
 interface Pengguna {
   id: number;
   nama: string;
@@ -80,4 +49,32 @@ interface Pengguna {
 }
 type PenggunaPublik = Pick<Pengguna, "id" | "nama">;
 
+
+###  code snipet 5
 type TanpaPassword = Omit<Pengguna, "password">;
+
+## Security and Privacy
+
+Contain of information about security and privacy
+
+## Technical Summary
+Contain of information about tecnical things
+
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- ref 1https://www.w3schools.com/typescript/typescript_utility_types.php
+- ref 2
+
+
+Jelaskan
+
