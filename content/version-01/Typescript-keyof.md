@@ -2,10 +2,10 @@
 date: 2026-12-24T09:00:00+00:00
 title: "keyof"
 group: "typescript"
-sorts: 1
+sorts: 14
 terms: "programing"
-owner: aniisatushsofiyah
-description: "rangkuman special types"
+owner: "aniisatushshofiyah"
+description: "rangkuman keyof"
 ---
 
 ## General
@@ -114,7 +114,4 @@ Contain of compability of subject to another technology, using table for this ki
 
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
-- ref 2
-
-
-Jelaskan
+- W3Schools. (n.d.). TypeScript Keyof. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_keyof.php
