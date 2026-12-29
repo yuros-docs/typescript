@@ -9,44 +9,7 @@ description: "rangkuman arrays"
 ---
 
 ## General
-# TypeScript: Special Types
-
-## any
-Mematikan pengecekan tipe. Pakai seperlunya.
-
-```ts
-let a: any = true;
-a = "teks"; // boleh
-```
-
-## unknown
-Bisa berisi apa saja, tetapi tipenya harus diperjelas sebelum dipakai. Lebih aman daripada `any`.
-
-```ts
-let u: unknown = "halo";
-if (typeof u === "string") {
-  console.log(u.toUpperCase());
-}
-```
-
-## never
-Untuk nilai yang tidak pernah ada, misalnya function yang selalu melempar error.
-
-```ts
-function gagal(pesan: string): never {
-  throw new Error(pesan);
-}
-```
-
-## undefined & null
-- `undefined`: belum diberi nilai.
-- `null`: sengaja dikosongkan.
-
-Jika `strictNullChecks` aktif, keduanya tidak bisa asal dimasukkan ke tipe lain.
-
-```ts
-let nama: string | null = null;
-```
+Di TypeScript, Array digunakan untuk menyimpan kumpulan nilai dengan tipe yang sama atau gabungan tipe tertentu. Kamu bisa menuliskan tipenya secara eksplisit (seperti number[] atau Array<string>) maupun membiarkan TypeScript menyimpulkannya lewat type inference.
 
 ## Attribute
 Contain attribute of documentation
@@ -55,25 +18,29 @@ Contain attribute of documentation
 Conain of example of code
 
 ###  code snipet 1
-let dataBebas: any = 100;
-dataBebas = "sekarang jadi teks";
+// 1. Explicit type dengan sintaks []
+const buah: string[] = ["Apel", "Jeruk", "Mangga"];
+
 
 ###  code snipet 2
-let masukan: unknown = "Belajar TS";
-if (typeof masukan === "string") {
+// 2. Explicit type dengan generic Array<T>
+const nilai: Array<number> = [80, 90, 95];
+
 
 ###  code snipet 3
-console.log(masukan.toUpperCase());
-}
-
+// 3. Type inference dari nilai awal
+const kota = ["Jakarta", "Bandung", "Surabaya"]; // disimpulkan sebagai string[]
+// kota.push(123); // Error: Argument of type 'number' is not assignable to parameter of type 'string'
 
 ###  code snipet 4
-function lemparError(pesan: string): never {
-  throw new Error(pesan);
-}
+// 4. Union type pada array
+const campuran: (string | number)[] = ["Skor", 100, "Bonus", 25];
 
 ###  code snipet 5
-let nilaiKosong: undefined = undefined;
+// 5. Readonly array
+const hari: readonly string[] = ["Senin", "Selasa", "Rabu"];
+// hari.push("Kamis"); // Error: Property 'push' does not exist on type 'readonly string[]'
+
 
 ## Security and Privacy
 
