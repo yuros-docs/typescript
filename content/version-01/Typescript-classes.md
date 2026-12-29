@@ -1,3 +1,14 @@
+---
+date: 2026-12-24T09:00:00+00:00
+title: "classes"
+group: "typescript"
+sorts: 1
+terms: "programing"
+owner: aniisatushsofiyah
+description: "rangkuman special types"
+---
+
+## General
 # TypeScript: Classes
 
 ## Visibility Modifier
@@ -66,7 +77,13 @@ class Kucing extends Hewan {
 }
 ```
 
-contoh 
+## Attribute
+Contain attribute of documentation
+## Example
+
+Conain of example of code
+
+###  code snipet 1
 class Pengguna {
   nama: string;
   constructor(nama: string) {
@@ -74,41 +91,50 @@ class Pengguna {
   }
 }
 
+###  code snipet 2
 class AkunBank {
   public pemilik: string;
   private saldo: number;
 
-  constructor(pemilik: string, saldoAwal: number) {
+###  code snipet 3
+constructor(pemilik: string, saldoAwal: number) {
     this.pemilik = pemilik;
     this.saldo = saldoAwal;
   }
+  
 
-  public cekSaldo(): number {
+###  code snipet 4
+public cekSaldo(): number {
     return this.saldo;
   }
 }
 
+###  code snipet 5
 class Produk {
   constructor(public nama: string, private harga: number) {}
 }
 
-class Hewan {
-  suara(): string {
-    return "...";
-  }
-}
-class Anjing extends Hewan {
-  suara(): string {
-    return "Guk!";
-  }
-}
+## Security and Privacy
 
-interface Bentuk {
-  luas(): number;
-}
-class Persegi implements Bentuk {
-  constructor(private sisi: number) {}
-  luas(): number {
-    return this.sisi * this.sisi;
-  }
-}
+Contain of information about security and privacy
+
+## Technical Summary
+Contain of information about tecnical things
+
+
+## Spesifications
+
+Contain of information about technology spesification
+
+## Compability
+
+Contain of compability of subject to another technology, using table for this kind of informtion.
+
+## Reference
+
+list of reference for documentation compilation, Use APA Style of citation
+- ref 1https://www.w3schools.com/typescript/typescript_classes.php
+- ref 2
+
+
+Jelaskan
