@@ -25,29 +25,30 @@ Function adalah blok kode yang bisa dipanggil berulang kali. Di TypeScript, tipe
 | Bahasa | Indonesia |
 
 ## Example 
-Setiap snippet berdiri sendiri.
 
 ###  code snipet 1 parameter dan return type
-function tambah(a: number, b: number): number {
+```function tambah(a: number, b: number): number {
   return a + b;
 }
-
 tambah(2, 3); // 5
+```
 
 ###  code snipet 2 void
-function cetak(pesan: string): void {
+```function cetak(pesan: string): void {
   console.log(pesan);
 }
+```
 
 ###  code snipet 3 optional dan default parameter
-function sapa(nama: string, gelar?: string, salam: string = "Halo"): string {
+```function sapa(nama: string, gelar?: string, salam: string = "Halo"): string {
   return `${salam}, ${gelar ?? ""} ${nama}`;
 }
 sapa("Ani");
 sapa("Ani", "Dr.", "Selamat pagi");
+```
 
 ###  code snipet 4 named dan rest parameter
-function bagi({ a, b }: { a: number; b: number }): number {
+```function bagi({ a, b }: { a: number; b: number }): number {
   return a / b;
 }
 function jumlah(...angka: number[]): number {
@@ -55,10 +56,12 @@ function jumlah(...angka: number[]): number {
 }
 bagi({ a: 10, b: 2 }); // 5
 jumlah(1, 2, 3);       // 6
+```
 
 ###  code snipet 5 function type alias
-type Operasi = (a: number, b: number) => number;
+```type Operasi = (a: number, b: number) => number;
 const kali: Operasi = (a, b) => a * b; // a dan b otomatis number
+```
 
 ## Technical Summary
 Jika return type tidak ditulis, TypeScript akan melakukan inferensi berdasarkan pernyataan return.
