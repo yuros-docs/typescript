@@ -17,7 +17,7 @@ Special types adalah tipe dengan perilaku khusus di TypeScript:
 - undefined: nilai belum diisi.
 - null: nilai sengaja dikosongkan.
 
-### Attribute
+## Attribute
 - any: Menonaktifkan pemeriksaan tipe pada variabel.
 - unknown: Alternatif yang lebih aman dari any; harus diperiksa tipenya sebelum digunakan.
 - never: Merepresentasikan tipe yang tidak pernah terjadi (misalnya fungsi yang selalu melempar error).
@@ -60,7 +60,7 @@ let namaPengguna: string | null = null;
 namaPengguna = "Aniisa";
 ```
 
-### Technical summary
+## Technical Summary
 Tipe unknown memaksa pengembang melakukan Type Narrowing (seperti typeof atau instanceof).
 Opsi kompiler strictNullChecks sangat memengaruhi perilaku null dan undefined.
 
@@ -68,7 +68,6 @@ Opsi kompiler strictNullChecks sangat memengaruhi perilaku null dan undefined.
 any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
 
 ## Specifications
-
 | Tipe | Tersedia sejak | Opsi compiler terkait | Ciri utama |
 |---|---|---|---|
 | `any` | Versi awal | // Union dengan null/undefined (jika strictNullChecks aktif)
@@ -80,8 +79,7 @@ any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
 
 Opsi `noImplicitAny` dan `strictNullChecks` aktif jika `strict: true` di `tsconfig.json`.
 
-## Compability
-
+## Spesifications
 | Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
 | :--- | :--- | :--- |
 | *TypeScript 1.0+* | Kompatibel Penuh (any, null, undefined) | Tipe any sudah tersedia sejak rilis awal TypeScript. |
@@ -94,9 +92,6 @@ Opsi `noImplicitAny` dan `strictNullChecks` aktif jika `strict: true` di `tsconf
 | *Linter (ESLint / TypeScript-ESLint)* | Kompatibel Penuh | Menyediakan aturan khusus seperti @typescript-eslint/no-explicit-any untuk membatasi penggunaan any. |
 
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Special Types. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_special_types.php
-- ref 2
 - Microsoft. (n.d.). Everyday types — TypeScript Handbook. TypeScript Documentation. https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
 (Membahas dasar any, null, undefined, serta type annotations dan type inference.)
