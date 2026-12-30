@@ -10,7 +10,6 @@ description: "rangkuman special types"
 
 ## General
 Special types adalah tipe dengan perilaku khusus di TypeScript:
-
 - any: boleh berisi apa saja, tanpa pengecekan tipe.
 - unknown: boleh berisi apa saja, tetapi harus dicek sebelum dipakai.
 - never: nilai yang tidak pernah ada.
@@ -59,15 +58,14 @@ let z: null = null;
 let namaPengguna: string | null = null;
 namaPengguna = "Aniisa";
 ```
+## Security and Privacy
+any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
 
 ## Technical Summary
 Tipe unknown memaksa pengembang melakukan Type Narrowing (seperti typeof atau instanceof).
 Opsi kompiler strictNullChecks sangat memengaruhi perilaku null dan undefined.
 
-## Security and Privacy
-any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
-
-## Specifications
+## Spesifications
 | Tipe | Tersedia sejak | Opsi compiler terkait | Ciri utama |
 |---|---|---|---|
 | `any` | Versi awal | // Union dengan null/undefined (jika strictNullChecks aktif)
