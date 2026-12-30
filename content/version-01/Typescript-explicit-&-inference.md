@@ -11,7 +11,7 @@ description: "rangkuman explicit inference"
 ## General
 Dalam TypeScript, terdapat dua cara utama untuk menetapkan tipe data pada variabel: secara Eksplisit (Explicit) dan melalui Inferensi (Inference). Tipe eksplisit berarti pengembang menuliskan tipe data secara manual, sedangkan inferensi berarti TypeScript secara otomatis menebak tipe data berdasarkan nilai awal yang diberikan pada variabel tersebut.
 
-### Attribute
+## Attribute
 Eksplisit (Explicit): Memberikan kejelasan tinggi dan memudahkan pembacaan kode, namun membutuhkan penulisan ekstra.
 Inferensi (Type Inference): Membuat kode lebih ringkas, namun bergantung pada nilai inisialisasi awal.
 Static Typing: Kedua metode ini diperiksa pada saat kompilasi (compile-time).
@@ -19,31 +19,36 @@ Static Typing: Kedua metode ini diperiksa pada saat kompilasi (compile-time).
 ## Example
 
 ###  code snipet 1 explicit type
-'''// Tipe Eksplisit (Explicit)
+```// Tipe Eksplisit (Explicit)
 let namaLengkap: string = "Aniisa";
 let umur: number = 22;
-let aktif: boolean = true'''
+let aktif: boolean = true
+```
 
 ###  code snipet 2 type inference
-'''// Tipe Inferensi (Inference)
+```// Tipe Inferensi (Inference)
 let kota = "Tangerang"; // TypeScript otomatis menganggap ini bertipe string
-let tahun = 2026; // Otomatis bertipe number'''
+let tahun = 2026; // Otomatis bertipe number
+```
 
 ###  code snipet 3 parameter dan return type pada function
-'''// Kesalahan tipe pada inferensi
+```// Kesalahan tipe pada inferensi
 let skor = 100;
-// skor = "seratus"; // Error: Type 'string' is not assignable to type 'number'''
+// skor = "seratus"; // Error: Type 'string' is not assignable to type 'number
+```
 
 ###  code snipet 4 error karena tipe tidak cocok
-'''// Inferensi pada nilai kembalian fungsi (return type)
+```// Inferensi pada nilai kembalian fungsi (return type)
 function tambah(a: number, b: number) {
   return a + b; // Otomatis dianggap mengembalikan number
-}'''
+}
+```
 
 ###  code snipet 5 inference menghasilkan any
-'''// Explicit lebih disarankan saat variabel tidak langsung diberi nilai
+```// Explicit lebih disarankan saat variabel tidak langsung diberi nilai
 let statusPekerjaan: string;
-statusPekerjaan = "Selesai"'''
+statusPekerjaan = "Selesai"
+```
 
 ## Security and Privacy
 1. any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan.
@@ -54,7 +59,7 @@ statusPekerjaan = "Selesai"'''
 1.Pengecekan tipe terjadi saat kompilasi. Anotasi tipe dihapus pada hasil JavaScript.
 2. Gunakan inference untuk variabel yang langsung diberi nilai dan tipenya sudah jelas.
 
-## Specifications
+## Spesifications
 | Spesifikasi | Keterangan |
 |---|---|
 | Bahasa | TypeScript |
@@ -69,8 +74,5 @@ statusPekerjaan = "Selesai"'''
 | Batasan | `noImplicitAny` tidak melaporkan `any` dari `JSON.parse` |
 
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Explicit and Inference. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_explicit_inference.php
-- ref 2
 - Microsoft. (n.d.). Everyday types — TypeScript Handbook. TypeScript Documentation. https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
