@@ -18,40 +18,48 @@ string, number, boolean, template literal ini merupakan fitur utama dari TS Lite
 berikut 5 contoh kode TS literal type
 
 ###  code snipet 1 String literal
-'''type Arah = "utara" | "selatan" | "timur" | "barat";
-
+```ts
+type Arah = "utara" | "selatan" | "timur" | "barat";
 let arah: Arah = "utara";
-// arah = "atas"; // ERROR'''
+// arah = "atas"; // ERROR
+```
 
 ###  code snipet 2 Numeric literal
-'''type Dadu = 1 | 2 | 3 | 4 | 5 | 6;
+```ts
+type Dadu = 1 | 2 | 3 | 4 | 5 | 6;
 
 const lempar: Dadu = 4;
-// const salah: Dadu = 7; // ERROR'''
-
+// const salah: Dadu = 7; // ERROR
+```
 ###  code snipet 3 Boolean literal
-'''type Hasil =
+```ts
+type Hasil =
   | { sukses: true; data: string }
   | { sukses: false; pesan: string };
 
 function cetak(h: Hasil) {
   console.log(h.sukses ? h.data : h.pesan);
-}'''
+}
+```
 
 ###  code snipet 4 Parameter fungsi
-'''function setTema(tema: "terang" | "gelap") {
+```ts
+function setTema(tema: "terang" | "gelap") {
   console.log(`Tema: ${tema}`);
 }
 
 setTema("gelap");
-// setTema("biru"); // ERROR'''
+// setTema("biru"); // ERROR
+```
 
 ###  code snipet 5 Template literal type
-'''type Satuan = "px" | "rem" | "%";
+```ts
+type Satuan = "px" | "rem" | "%";
 type UkuranCss = `${number}${Satuan}`;
 
 const lebar: UkuranCss = "100px";
-// const tinggi: UkuranCss = "100"; // ERROR'''
+// const tinggi: UkuranCss = "100"; // ERROR
+```
 
 ## Security and Privacy
 Literal type tidak menyaring input pengguna saat program berjalan. 
@@ -70,6 +78,4 @@ Bisa dipertahankan dengan const atau as const.
 |JavaScript|Nilainya tetap string atau angka biasa|
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- w3school: TS literal type
+-W3Schools. (n.d.-s). TypeScript literal types. https://www.w3schools.com/typescript/typescript_literal_types.php
