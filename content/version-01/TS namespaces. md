@@ -1,0 +1,98 @@
+---
+date: 2026-12-24T09:00:00+07:00
+title: TS namespaces
+group: TypeScript 
+sorts: 14
+terms: "programing"
+owner: Salsa Amanatussaadah 
+description: Penjelasan TS Namespaces dalam bahasa Indonesia beserta contoh kode
+---
+
+## General
+Namespace adalah wadah untuk mengelompokkan kode agar rapi dan nama tidak bentrok. Hanya anggota yang diberi export yang bisa diakses dari luar. Untuk proyek baru, ES Modules (import/export) lebih disarankan. Namespace masih berguna untuk kode lama dan deklarasi tipe global.
+
+## Attribute
+fitur utama dari TS namespaces ialah namespace, export, alias, merging 
+
+## Example
+berikut 5 contoh kode untuk TS namespaces
+
+###  code snipet 1 Namespace dasar
+```ts
+namespace Matematika {
+  export const PI = 3.14;
+  export function luasLingkaran(r: number) {
+    return PI * r * r;
+  }
+}
+
+console.log(Matematika.luasLingkaran(7));
+```
+
+###  code snipet 2 Anggota privat
+```ts
+namespace Bank {
+  const biayaAdmin = 2500;   // tidak di-export
+  export function potong(saldo: number) {
+    return saldo - biayaAdmin;
+  }
+}
+
+Bank.potong(100000);
+// Bank.biayaAdmin; // ERROR
+```
+###  code snipet 3 Namespace bersarang
+```ts
+namespace Aplikasi {
+  export namespace Util {
+    export function log(pesan: string) {
+      console.log(`[LOG] ${pesan}`);
+    }
+  }
+}
+
+Aplikasi.Util.log("Mulai");
+```
+###  code snipet 4 Alias namespace
+```ts
+namespace Perusahaan {
+  export namespace Divisi {
+    export class Tim {
+      nama = "Backend";
+    }
+  }
+}
+
+import Div = Perusahaan.Divisi;
+const tim = new Div.Tim();
+```
+###  code snipet 5 Penggabungan (merging)
+```ts
+namespace Validasi {
+  export const emailValid = (s: string) => s.includes("@");
+}
+namespace Validasi {
+  export const nimValid = (s: string) => /^\d+$/.test(s);
+}
+
+Validasi.emailValid("a@b.com");
+Validasi.nimValid("12345");
+```
+
+## Security and Privacy
+Anggota tanpa export tersembunyi dari luar, tetapi ini bukan pengamanan untuk rahasia.
+
+## Technical Summary
+Dikompilasi menjadi objek JavaScript.
+
+## Spesifications
+Untuk proyek baru lebih disarankan ES Modules
+## Compability
+|Teknologi |Keterangan|
+|----------|-----------|
+|ES Modules|Sebaiknya tidak dicampur tanpa alasan|
+|Node.js (jalankan .ts langsung)|Namespace berisi kode tidak didukung|
+|File .d.ts| Untuk deklarasi tipe global|
+
+## Reference
+-W3Schools. (n.d.-u). TypeScript namespaces. https://www.w3schools.com/typescript/typescript_namespaces.php
