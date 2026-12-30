@@ -18,7 +18,7 @@ untuk fitur utama nya ialah &, utility types, template literal, recursive type, 
 berikut 5 contoh kode untuk TS Advanced types
 
 ###  code snipet 1 Intersection type (gabungan semua properti)
-```
+```ts
 type Orang = { nama: string };
 type Pekerja = { jabatan: string };
 type Karyawan = Orang & Pekerja;
@@ -27,7 +27,7 @@ const k: Karyawan = { nama: "Sari", jabatan: "Programmer" };
 ```
 
 ###  code snipet 2 Utility types Partial, Pick, Omit
-```
+```ts
 interface Produk {
   id: number;
   nama: string;
@@ -40,7 +40,7 @@ const baru: Omit<Produk, "id"> = { nama: "Pena", harga: 3000 };
 ```
 
 ###  code snipet 3 Record
-```
+```ts
 type Hari = "senin" | "selasa";
 const jadwal: Record<Hari, string> = {
   senin: "Algoritma",
@@ -48,7 +48,7 @@ const jadwal: Record<Hari, string> = {
 };
 ```
 ###  code snipet 4 Template literal type
-```
+```ts
 type Warna = "merah" | "biru";
 type Ukuran = "kecil" | "besar";
 type Varian = `${Warna}-${Ukuran}`;
@@ -58,7 +58,7 @@ const v: Varian = "biru-besar";
 ```
 
 ###  code snipet 5 Recursive type (tipe yang merujuk dirinya sendiri)
-```
+```ts
 type Folder = {
   nama: string;
   isi: Folder[];
