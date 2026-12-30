@@ -21,12 +21,8 @@ Special types adalah tipe dengan perilaku khusus di TypeScript:
 
 • null: nilai sengaja dikosongkan.
 
-## Attribute
-none
+
 ## Example
-
-Conain of example of code
-
 ###  code snipet 1 any
 let data: any = "halo";
 data = 10;
@@ -74,9 +70,6 @@ sapa("Ani"); // "Halo, Ani"
 ## Security and Privacy
 any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
 
-## Technical Summary
-none
-
 ## Specifications
 
 | Tipe | Tersedia sejak | Opsi compiler terkait | Ciri utama |
@@ -89,11 +82,7 @@ none
 
 Opsi `noImplicitAny` dan `strictNullChecks` aktif jika `strict: true` di `tsconfig.json`.
 
-## Compability
-none
-
 ## Reference
-
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
 - W3Schools. (n.d.). TypeScript Special Types. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_special_types.php
