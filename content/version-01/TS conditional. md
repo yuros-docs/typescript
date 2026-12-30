@@ -18,7 +18,7 @@ fitur utama dari TS conditional ini extends, infer, distributive
 berikut 5 contoh kode untuk TS conditional
 
 ###  code snipet 1 Kondisi dasar
-```
+```ts
 type ApakahString<T> = T extends string ? "ya" : "tidak";
 
 const a: ApakahString<"halo"> = "ya";
@@ -26,7 +26,7 @@ const b: ApakahString<number> = "tidak";
 ```
 
 ###  code snipet 2 Mengambil tipe elemen array dengan infer
-```
+```ts
 type Elemen<T> = T extends (infer U)[] ? U : T;
 
 const x: Elemen<number[]> = 10;
@@ -34,14 +34,14 @@ const y: Elemen<string> = "bukan array";
 ```
 
 ###  code snipet 3 Mengambil tipe isi Promise (rekursif)
-```
+```ts
 type Buka<T> = T extends Promise<infer U> ? Buka<U> : T;
 
 const hasil: Buka<Promise<Promise<number>>> = 42;
 ```
 
 ###  code snipet 4 Distributive dan non-distributive
-```
+```ts
 type KeArray<T> = T extends unknown ? T[] : never;
 type KeArraySatu<T> = [T] extends [unknown] ? T[] : never;
 
@@ -53,7 +53,7 @@ const b: B = ["x", 1];
 ```
 
 ###  code snipet 5 Conditional type bawaan
-```
+```ts
 type Status = "aktif" | "nonaktif" | null;
 
 type TanpaNull = NonNullable<Status>;              // "aktif" | "nonaktif"
