@@ -9,128 +9,68 @@ description: "rangkuman functions"
 ---
 
 ## General
-# TypeScript: Functions
-
-## Return Type
-Tipe data nilai yang dikembalikan fungsi ditulis setelah tanda kurung parameter. Jika tidak ditulis, TypeScript akan menebaknya otomatis (*inference*).
-
-```ts
-function getTime(): number {
-  return new Date().getTime();
-}
-```
-
-## Void Return Type
-Gunakan `void` untuk fungsi yang tidak mengembalikan nilai apa pun.
-
-```ts
-function printHello(): void {
-  console.log("Hello!");
-}
-```
-
-## Parameters
-Parameter fungsi diberi tipe seperti variabel biasa. Jika tidak ditulis, tipenya bawaannya adalah `any`.
-
-```ts
-function multiply(a: number, b: number) {
-  return a * b;
-}
-```
-
-## Optional Parameters
-Gunakan tanda `?` agar parameter boleh tidak diisi saat fungsi dipanggil.
-
-```ts
-function add(a: number, b: number, c?: number) {
-  return a + b + (c || 0);
-}
-```
-
-## Default Parameters
-Nilai bawaan ditulis setelah anotasi tipe. Tipe juga bisa ditebak otomatis dari nilai bawaannya.
-
-```ts
-function pow(value: number, exponent: number = 10) {
-  return value ** exponent;
-}
-```
-
-## Named Parameters
-Menggunakan objek (*destructuring*) dengan tipe yang ditentukan pada setiap propertinya.
-
-```ts
-function divide({ dividend, divisor }: { dividend: number; divisor: number }) {
-  return dividend / divisor;
-}
-```
-
-## Rest Parameters
-Menampung sisa argumen sebagai *array*, sehingga tipenya harus berupa *array*.
-
-```ts
-function addAll(a: number, b: number, ...rest: number[]) {
-  return a + b + rest.reduce((p, c) => p + c, 0);
-}
-```
-
-## Type Alias
-Tipe fungsi dapat dipisahkan menggunakan `type` (mirip sintaks *arrow function*), sehingga tipe parameter bisa otomatis mengikuti.
-
-```ts
-type Negate = (value: number) => number;
-
-const negateFunction: Negate = (value) => value * -1;
-```
+Function adalah blok kode yang bisa dipanggil berulang kali. Di TypeScript, tipe parameter (masukan) dan return type (hasil) bisa ditentukan.
 
 ## Attribute
-Contain attribute of documentation
-## Example
+none
 
-Conain of example of code
+## example 
+Setiap snippet berdiri sendiri.
 
-###  code snipet 1
+###  code snipet 1 parameter dan return type
 function tambah(a: number, b: number): number {
   return a + b;
 }
 
-###  code snipet 2
-function sapa(nama: string): void {
-  console.log(`Halo, ${nama}!`);
+tambah(2, 3); // 5
+
+###  code snipet 2 void
+function cetak(pesan: string): void {
+  console.log(pesan);
 }
 
-###  code snipet 3
-function perkenalkan(nama: string, gelar?: string): string {
-  return gelar ? `${nama}, ${gelar}` : nama;
+###  code snipet 3 optional dan default parameter
+function sapa(nama: string, gelar?: string, salam: string = "Halo"): string {
+  return `${salam}, ${gelar ?? ""} ${nama}`;
 }
 
-###  code snipet 4
-function hitungDiskon(harga: number, diskon: number = 0.1): number {
-  return harga - harga * diskon;
+sapa("Ani");
+sapa("Ani", "Dr.", "Selamat pagi");
+
+###  code snipet 4 named dan rest parameter
+function bagi({ a, b }: { a: number; b: number }): number {
+  return a / b;
 }
 
-###  code snipet 5
-type OperasiHitung = (x: number, y: number) => number;
-const kali: OperasiHitung = (x, y) => x * y;
+function jumlah(...angka: number[]): number {
+  return angka.reduce((total, n) => total + n, 0);
+}
+
+bagi({ a: 10, b: 2 }); // 5
+jumlah(1, 2, 3);       // 6
+
+###  code snipet 5 function type alias
+type Operasi = (a: number, b: number) => number;
+
+const kali: Operasi = (a, b) => a * b; // a dan b otomatis number
 
 ## Security and Privacy
+• Tipe parameter tidak memeriksa data saat program berjalan. Validasi masukan dari pengguna atau API.
 
-Contain of information about security and privacy
+• Hindari parameter tanpa tipe karena bisa menjadi any.
+
+• Jangan mencetak data pribadi atau password ke log.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+none
 
 ## Spesifications
-
-Contain of information about technology spesification
+none
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+none
 
 ## Reference
-
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
 - W3Schools. (n.d.). TypeScript Functions. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_functions.php
