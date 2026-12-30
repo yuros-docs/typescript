@@ -20,42 +20,42 @@ Readonly<T>: Membuat semua properti tidak dapat diubah.
 
 ## Example
 ###  code snipet 1
-'''interface Point {
+```interface Point {
   x: number;
   y: number;
 }
 // Partial: x dan y menjadi opsional
 let pointPart: Partial<Point> = {};
-pointPart.x = 10;'''
+pointPart.x = 10;```
 
 ###  code snipet 2
-'''interface Car {
+```interface Car {
   make: string;
   model: string;
   mileage?: number;
 }
 // Required: mileage menjadi wajib
-let myCar: Required<Car> = { make: "Ford", model: "Focus", mileage: 12000 };'''
+let myCar: Required<Car> = { make: "Ford", model: "Focus", mileage: 12000 };```
 
 ###  code snipet 3
-'''// Record: membuat objek key-value
+```// Record: membuat objek key-value
 const nameAgeMap: Record<string, number> = {
   "Aniisa": 22,
   "Budi": 25
-};'''
+};```
 
 ###  code snipet 4
-'''interface Person {
+```interface Person {
   name: string;
   age: number;
   location?: string;
 }
 // Omit: menghapus properti age dan location
-const bob: Omit<Person, "age" | "location"> = { name: "Bob" };'''
+const bob: Omit<Person, "age" | "location"> = { name: "Bob" };```
 
 ###  code snipet 5
-'''// Pick: hanya mengambil properti name
-const alice: Pick<Person, "name"> = { name: "Alice" };'''
+```// Pick: hanya mengambil properti name
+const alice: Pick<Person, "name"> = { name: "Alice" };```
 
 ## Security and Privacy
 Utility type Omit sangat berguna untuk menghapus data sensitif (seperti password) dari tipe objek User sebelum dikirim ke lapisan frontend atau dikembalikan oleh API.
