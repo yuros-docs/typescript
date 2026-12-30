@@ -20,39 +20,39 @@ null, undefined, ?., ??,! untuk fitur utama dari TS Null ini.
 berikut 5 contoh kode untuk TypeScript Null
 
 ###  code snipet 1 Union dengan null
-
-'''let pemenang: string | null = null;
-pemenang = "Rani";'''
-
+```ts
+let pemenang: string | null = null;
+pemenang = "Rani";
+```
 ###  code snipet 2 Optional chaining (?.)
-
-'''type Pengguna = { alamat?: { kota: string } };
+```ts
+type Pengguna = { alamat?: { kota: string } };
 const u: Pengguna = {};
-console.log(u.alamat?.kota);   // undefined, tidak error'''
-
+console.log(u.alamat?.kota);   // undefined, tidak error
+```
 ###  code snipet 3 Nullish coalescing (??)
-
-'''function stok(jumlah: number | null) {
+```ts
+function stok(jumlah: number | null) {
   return jumlah ?? 10;
 }
 
 stok(0);     // 0 (dengan || hasilnya malah 10)
-stok(null);  // 10'''
-
+stok(null);  // 10
+```
 ###  code snipet 4 Pengecekan sebelum dipakai
-
-'''function panjang(teks: string | null): number {
+```ts
+function panjang(teks: string | null): number {
   if (teks === null) return 0;
   return teks.length;
-}'''
-
+}
+```
 ###  code snipet 5 Non-null assertion (!)
-
-'''const daftar = [1, 2, 3];
+```ts
+const daftar = [1, 2, 3];
 const ketemu = daftar.find((n) => n === 2)!;   // kita yakin nilainya ada
 console.log(ketemu.toFixed(0));
-Hati-hati: ! hanya membungkam compiler. Jika nilainya ternyata kosong, program tetap bisa error.'''
-
+Hati-hati: ! hanya membungkam compiler. Jika nilainya ternyata kosong, program tetap bisa error.
+```
 ## Security and Privacy
 
 Tangani nilai kosong dengan benar. ! bisa menyebabkan error saat program berjalan.
@@ -75,6 +75,4 @@ strictNullChecks membuat nilai kosong harus dinyatakan di tipe.
 
 
 ## Reference 
-
-list of reference for documentation compilation, Use APA Style of citation
-- W3school: TypeScript Null
+-W3Schools. (n.d.-v). TypeScript null. https://www.w3schools.com/typescript/typescript_null.php
