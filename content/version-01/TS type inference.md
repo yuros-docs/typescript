@@ -13,8 +13,7 @@ description: Penjelasan TS Type Inference dalam bahasa Indonesia beserta contoh 
 Type inference adalah kemampuan TypeScript menebak tipe secara otomatis dari nilai dan konteks, tanpa anotasi. Anotasi manual tetap disarankan untuk parameter fungsi, API publik, tipe yang kompleks, dan array atau objek kosong.
 
 ## Attribute
-Contain attribute of documentation
-
+none
 ## Example
 berikut 5 contoh kode dari TS type inference
 
