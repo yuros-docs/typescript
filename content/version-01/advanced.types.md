@@ -1,11 +1,11 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: Advanced.types
+title: "Advanced.types"
 group: TypeScript 
 sorts: 8
 terms: "programing"
-owner: Salsa Amanatussaadah 
-description:Penjelasan TS Advanced Types dalam bahasa Indonesia beserta contoh kode
+owner: Salsa Amanatussaadah
+description: Penjelasan TS Advanced Types dalam bahasa Indonesia beserta contoh kode
 ---
 
 ## General
@@ -84,4 +84,4 @@ Tipe baru dibentuk dari tipe lain dan diperiksa saat kompilasi.
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- w3school
+- w3school: TypeScript Advanced type
