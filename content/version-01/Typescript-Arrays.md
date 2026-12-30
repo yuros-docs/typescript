@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "arrays"
+title: "typescript arrays"
 group: "typescript"
 sorts: 3
 terms: "programing"
@@ -13,28 +13,26 @@ Di TypeScript, Array digunakan untuk menyimpan kumpulan nilai dengan tipe yang s
 
 ## Example
 ###  code snipet 1
-// 1. Explicit type dengan sintaks []
-const buah: string[] = ["Apel", "Jeruk", "Mangga"];
+'''// 1. Explicit type dengan sintaks []
+const buah: string[] = ["Apel", "Jeruk", "Mangga"];'''
 
 ###  code snipet 2
-// 2. Explicit type dengan generic Array<T>
-const nilai: Array<number> = [80, 90, 95];
+'''// 2. Explicit type dengan generic Array<T>
+const nilai: Array<number> = [80, 90, 95];'''
 
 ###  code snipet 3
-// 3. Type inference dari nilai awal
+'''// 3. Type inference dari nilai awal
 const kota = ["Jakarta", "Bandung", "Surabaya"]; // disimpulkan sebagai string[]
-// kota.push(123); // Error: Argument of type 'number' is not assignable to parameter of type 'string'
+// kota.push(123); // Error: Argument of type 'number' is not assignable to parameter of type 'string'''
 
 ###  code snipet 4
-// 4. Union type pada array
-const campuran: (string | number)[] = ["Skor", 100, "Bonus", 25];
+'''// 4. Union type pada array
+const campuran: (string | number)[] = ["Skor", 100, "Bonus", 25];'''
 
 ###  code snipet 5
-// 5. Readonly array
+'''// 5. Readonly array
 const hari: readonly string[] = ["Senin", "Selasa", "Rabu"];
-// hari.push("Kamis"); // Error: Property 'push' does not exist on type 'readonly string[]'
+// hari.push("Kamis"); // Error: Property 'push' does not exist on type 'readonly string[]'''
 
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Arrays. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_arrays.php
