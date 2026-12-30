@@ -9,91 +9,88 @@ description: "rangkuman special types"
 ---
 
 ## General
-Dalam TypeScript, Special Types adalah tipe data khusus yang mewakili kondisi pengecekan tipe (type checking) atau nilai non-standar di luar tipe primitif umum (string, number, boolean). Pemahaman special types berkaitan langsung dengan explicit type (menulis anotasi tipe secara eksplisit) dan type inference (penyimpulan tipe otomatis oleh compiler TypeScript)
+Special types adalah tipe dengan perilaku khusus di TypeScript:
+
+• any: boleh berisi apa saja, tanpa pengecekan tipe.
+
+• unknown: boleh berisi apa saja, tetapi harus dicek sebelum dipakai.
+
+• never: nilai yang tidak pernah ada.
+
+• undefined: nilai belum diisi.
+
+• null: nilai sengaja dikosongkan.
 
 ## Attribute
-Contain attribute of documentation
+none
 ## Example
 
 Conain of example of code
 
-###  code snipet 1
-let nilaiFleksibel: any = "TypeScript";
-nilaiFleksibel = 2026;
-nilaiFleksibel = false;
+###  code snipet 1 any
+let data: any = "halo";
+data = 10;
+data = true; // tidak ada error
 
-console.log(nilaiFleksibel);
+###  code snipet 2 unknown 
+let input: unknown = "halo";
 
-
-###  code snipet 2
-let dataMasuk: unknown = "special-types";
-
-if (typeof dataMasuk === "string") {
-  console.log(dataMasuk.toUpperCase());
+if (typeof input === "string") {
+  console.log(input.toUpperCase());
 }
 
-
-###  code snipet 3
-function gagalTotal(pesan: string): never {
+###  code snipet 3 never pada function
+function gagal(pesan: string): never {
   throw new Error(pesan);
 }
 
-type Mode = "baca" | "tulis";
+###  code snipet 4 never untuk memastikan semua kasus ditangani
+type Bentuk = "persegi" | "lingkaran";
 
-function jalankanMode(mode: Mode): string {
-  switch (mode) {
-    case "baca":
-      return "Mode baca aktif";
-    case "tulis":
-      return "Mode tulis aktif";
-    default:
-      const tidakTerjangkau: never = mode;
-      return tidakTerjangkau;
+function cek(bentuk: Bentuk): string {
+  switch (bentuk) {
+    case "persegi":
+      return "4 sisi";
+    case "lingkaran":
+      return "tanpa sudut";
+    default: {
+      const sisa: never = bentuk;
+      return sisa;
+    }
   }
 }
 
 
-###  code snipet 4
-let tokenAktif: string | null = null;
-let catatanTambahan: string | undefined = undefined;
+###  code snipet 5 undefined dan null
+function sapa(nama?: string | null): string {
+  return "Halo, " + (nama ?? "teman");
+}
 
-tokenAktif = "tok_12345";
-catatanTambahan = "Siap digunakan";
-
-console.log(tokenAktif, catatanTambahan);
-
-
-
-###  code snipet 5
-// Explicit Type
-let namaTopik: string = "TypeScript Special Types";
-
-// Type Inference (disimpulkan sebagai number)
-let totalSnippet = 5;
-
-// Type Inference tanpa nilai awal (disimpulkan sebagai any)
-let wadahKosong;
-wadahKosong = "teks awal";
-wadahKosong = 99;
-
-console.log(namaTopik, totalSnippet, wadahKosong);
+sapa();      // "Halo, teman"
+sapa(null);  // "Halo, teman"
+sapa("Ani"); // "Halo, Ani"
 
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan
 
 ## Technical Summary
-Contain of information about tecnical things
+none
 
+## Specifications
 
-## Spesifications
+| Tipe | Tersedia sejak | Opsi compiler terkait | Ciri utama |
+|---|---|---|---|
+| `any` | Versi awal | `noImplicitAny` | Pengecekan tipe dimatikan |
+| `unknown` | TypeScript 3.0 | Tidak ada opsi khusus | Harus dipersempit sebelum dipakai |
+| `never` | TypeScript 2.0 | Tidak ada opsi khusus | Tidak bisa diisi nilai apa pun selain `never` |
+| `undefined` | Versi awal | `strictNullChecks` | Nilai belum diisi |
+| `null` | Versi awal | `strictNullChecks` | Nilai sengaja dikosongkan |
 
-Contain of information about technology spesification
+Opsi `noImplicitAny` dan `strictNullChecks` aktif jika `strict: true` di `tsconfig.json`.
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+none
 
 ## Reference
 
