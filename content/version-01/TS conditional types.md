@@ -5,7 +5,7 @@ group: TypeScript
 sorts: 10
 terms: "programing"
 owner: Salsa Amanatussaadah 
-Penjelasan TS Conditional Types dalam bahasa Indonesia beserta contoh kode
+description: Penjelasan TS Conditional Types dalam bahasa Indonesia beserta contoh kode
 
 ---
 
