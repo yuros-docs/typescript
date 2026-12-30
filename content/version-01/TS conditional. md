@@ -18,38 +18,38 @@ fitur utama dari TS conditional ini extends, infer, distributive
 berikut 5 contoh kode untuk TS conditional
 
 ###  code snipet 1 Kondisi dasar
-type ApakahString<T> = T extends string ? "ya" : "tidak";
+'''type ApakahString<T> = T extends string ? "ya" : "tidak";
 
 const a: ApakahString<"halo"> = "ya";
-const b: ApakahString<number> = "tidak";
+const b: ApakahString<number> = "tidak";',
 
 ###  code snipet 2 Mengambil tipe elemen array dengan infer
-type Elemen<T> = T extends (infer U)[] ? U : T;
+'''type Elemen<T> = T extends (infer U)[] ? U : T;
 
 const x: Elemen<number[]> = 10;
-const y: Elemen<string> = "bukan array";
+const y: Elemen<string> = "bukan array";'''
 
 ###  code snipet 3 Mengambil tipe isi Promise (rekursif)
-type Buka<T> = T extends Promise<infer U> ? Buka<U> : T;
+'''type Buka<T> = T extends Promise<infer U> ? Buka<U> : T;
 
-const hasil: Buka<Promise<Promise<number>>> = 42;
+const hasil: Buka<Promise<Promise<number>>> = 42;'''
 
 ###  code snipet 4 Distributive dan non-distributive
-type KeArray<T> = T extends unknown ? T[] : never;
+'''type KeArray<T> = T extends unknown ? T[] : never;
 type KeArraySatu<T> = [T] extends [unknown] ? T[] : never;
 
 type A = KeArray<string | number>;      // string[] | number[]
 type B = KeArraySatu<string | number>;  // (string | number)[]
 
 const a: A = ["x", "y"];
-const b: B = ["x", 1];
+const b: B = ["x", 1];'''
 
 ###  code snipet 5 Conditional type bawaan
-type Status = "aktif" | "nonaktif" | null;
+'''type Status = "aktif" | "nonaktif" | null;
 
 type TanpaNull = NonNullable<Status>;              // "aktif" | "nonaktif"
 type HanyaAktif = Extract<Status, "aktif">;        // "aktif"
-type SelainAktif = Exclude<Status, "aktif">;       // "nonaktif" | null
+type SelainAktif = Exclude<Status, "aktif">;       // "nonaktif" | null'''
 
 ## Security and Privacy
 Conditional type tidak memvalidasi data saat program berjalan.
@@ -66,9 +66,9 @@ Contain of information about technology spesification
 |------|------|
 | Generics| selalu dipakai bersamaan dnegan para meter|
 | Utility Type| Dasar dari Exclude, Extract, ReturnType|
-| JavaScript| tidka menghasilkan kode|
+| JavaScript| tidak menghasilkan kode|
 
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- w3school
+- w3school:TS conditional
