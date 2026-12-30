@@ -21,7 +21,7 @@ berikut 5 contoh kode untuk TS conditional
 '''type ApakahString<T> = T extends string ? "ya" : "tidak";
 
 const a: ApakahString<"halo"> = "ya";
-const b: ApakahString<number> = "tidak";',
+const b: ApakahString<number> = "tidak";'''
 
 ###  code snipet 2 Mengambil tipe elemen array dengan infer
 '''type Elemen<T> = T extends (infer U)[] ? U : T;
