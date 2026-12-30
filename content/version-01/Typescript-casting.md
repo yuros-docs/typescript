@@ -1,13 +1,12 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "casting"
+title: " typescript casting"
 group: "typescript"
 sorts: 10
 terms: "programing"
-owner: aniisatushsofiyah
+owner: aniisatushshofiyah
 description: "rangkuman casting"
 ---
-
 
 ## General
 Casting (atau Type Assertion) adalah proses menimpa (override) tipe data yang terdeteksi oleh TypeScript pada suatu variabel. Casting tidak mengubah tipe data aktual pada saat runtime, melainkan hanya memberi tahu kompiler bagaimana memperlakukan variabel tersebut.
@@ -19,6 +18,7 @@ Sintaks <>: Cara alternatif dengan kurung sudut (tidak kompatibel dengan file .t
 Force Casting: Mengubah tipe melalui unknown terlebih dahulu ((x as unknown) as TargetType).
 
 ## Example
+
 ###  code snipet 1
 ```// Casting dengan 'as'
 let x: unknown = "halo dunia";
