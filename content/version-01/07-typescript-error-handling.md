@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28
+date: 2026-12-24T09:00:00+07:00
 title: "TypeScript Error Handling"
 group: "TypeScript"
 sorts: 7
