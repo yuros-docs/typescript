@@ -44,11 +44,14 @@ const campuran: (string | number)[] = ["Skor", 100, "Bonus", 25];
 const hari: readonly string[] = ["Senin", "Selasa", "Rabu"];
 // hari.push("Kamis"); // Error: Property 'push' does not exist on type 'readonly string[]
 ```
-## Technical summary 
+## Security and Privacy
+Penggunaan readonly pada array membantu menjaga integritas data dan mencegah mutasi yang tidak disengaja (side effects) yang dapat merusak state aplikasi.
+
+## Technical Summary 
 - Tipe readonly string[] akan dihapus saat kompilasi ke JavaScript; proteksi mutasi hanya berlaku saat compile-time (untuk proteksi runtime gunakan Object.freeze()).
 - Mendukung seluruh metode bawaan array JavaScript seperti map, filter, dan reduce dengan dukungan type-safety penuh.
 
-## Specification 
+## Spesifications 
 Bahasa: TypeScript
 Struktur Data: Typed Array (Homogen / Union)
 Immutability: Keyword readonly
