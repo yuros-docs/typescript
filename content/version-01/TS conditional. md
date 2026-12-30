@@ -14,6 +14,7 @@ Conditional type adalah tipe yang ditentukan oleh suatu kondisi, mirip operator 
 
 ## Attribute
 fitur utama dari TS conditional ini extends, infer, distributive
+
 ## Example
 berikut 5 contoh kode untuk TS conditional
 
