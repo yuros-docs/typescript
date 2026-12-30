@@ -12,20 +12,16 @@ description: "rangkuman arrays"
 Di TypeScript, Array digunakan untuk menyimpan kumpulan nilai dengan tipe yang sama atau gabungan tipe tertentu. Kamu bisa menuliskan tipenya secara eksplisit (seperti number[] atau Array<string>) maupun membiarkan TypeScript menyimpulkannya lewat type inference.
 
 ## Attribute
-Contain attribute of documentation
+none
+
 ## Example
-
-Conain of example of code
-
 ###  code snipet 1
 // 1. Explicit type dengan sintaks []
 const buah: string[] = ["Apel", "Jeruk", "Mangga"];
 
-
 ###  code snipet 2
 // 2. Explicit type dengan generic Array<T>
 const nilai: Array<number> = [80, 90, 95];
-
 
 ###  code snipet 3
 // 3. Type inference dari nilai awal
@@ -41,26 +37,18 @@ const campuran: (string | number)[] = ["Skor", 100, "Bonus", 25];
 const hari: readonly string[] = ["Senin", "Selasa", "Rabu"];
 // hari.push("Kamis"); // Error: Property 'push' does not exist on type 'readonly string[]'
 
-
 ## Security and Privacy
-
-Contain of information about security and privacy
+none
 
 ## Technical Summary
-Contain of information about tecnical things
-
+none
 
 ## Spesifications
-
-Contain of information about technology spesification
-
+none
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+none
 
 ## Reference
-
-
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
 - W3Schools. (n.d.). TypeScript Arrays. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_arrays.php
