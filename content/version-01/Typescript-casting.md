@@ -20,30 +20,30 @@ Force Casting: Mengubah tipe melalui unknown terlebih dahulu ((x as unknown) as 
 
 ## Example
 ###  code snipet 1
-'''// Casting dengan 'as'
+``// Casting dengan 'as'
 let x: unknown = "halo dunia";
-console.log((x as string).length);'''
+console.log((x as string).length);```
 
 ###  code snipet 2
-'''// Casting dengan <>
+``// Casting dengan <>
 let y: unknown = "belajar typescript";
-console.log((<string>y).length);'''
+console.log((<string>y).length);```
 
 ###  code snipet 3
-'''// Casting elemen DOM di browser
+``// Casting elemen DOM di browser
 const inputEl = document.getElementById("username") as HTMLInputElement;
 if (inputEl) {
   console.log(inputEl.value);
-}'''
+}``
 
 ###  code snipet 4
-'''// Force casting (berisiko jika tidak hati-hati)
+``// Force casting (berisiko jika tidak hati-hati)
 let data = "hello";
-// let angka = (data as unknown) as number;'''
+// let angka = (data as unknown) as number;```
 
 ###  code snipet 5
-'''// As Const Assertion (membuat nilai menjadi readonly literal)
-const arah = ["utara", "selatan"] as const;'''
+``// As Const Assertion (membuat nilai menjadi readonly literal)
+const arah = ["utara", "selatan"] as const;```
 
 ## Security and Privacy
 Casting memaksa kompiler untuk mempercayai pengembang. Jika tipe yang di-cast tidak sesuai dengan data asli saat runtime, aplikasi dapat mengalami crash atau kerentanan logika. Selalu lakukan validasi runtime sebelum casting data eksternal.
