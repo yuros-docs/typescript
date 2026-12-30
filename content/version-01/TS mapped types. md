@@ -17,42 +17,41 @@ Mapped type membuat tipe baru dengan mengulang setiap properti tipe lama, memaka
 ## Example
 berikut 5 contoh kode untuk TS mapped types
 
-
 ###  code snipet 1 Mengubah semua properti menjadi boolean
-type Centang<T> = { [K in keyof T]: boolean };
+'''type Centang<T> = { [K in keyof T]: boolean };
 
 interface Form { nama: string; umur: number }
 
-const valid: Centang<Form> = { nama: true, umur: false };
+const valid: Centang<Form> = { nama: true, umur: false };'''
 
 ###  code snipet 2 Membuat semua properti opsional
-type Opsional<T> = { [K in keyof T]?: T[K] };
+'''type Opsional<T> = { [K in keyof T]?: T[K] };
 
 const sebagian: Opsional<{ judul: string; halaman: number }> = {
   judul: "TS Dasar",
-};
+};'''
 
 ###  code snipet 3 Membuat semua properti readonly
-type Kunci<T> = { readonly [K in keyof T]: T[K] };
+'''type Kunci<T> = { readonly [K in keyof T]: T[K] };
 
 const config: Kunci<{ port: number }> = { port: 3000 };
-// config.port = 4000; // ERROR
+// config.port = 4000; // ERROR'''
 
 ###  code snipet 4 Menghapus readonly dan ?
-type Lengkap<T> = { -readonly [K in keyof T]-?: T[K] };
+'''type Lengkap<T> = { -readonly [K in keyof T]-?: T[K] };
 
 type Draf = { readonly id?: number };
 const d: Lengkap<Draf> = { id: 1 };
-d.id = 2;   // boleh
+d.id = 2;   // boleh'''
 
 ###  code snipet 5 Mengganti nama properti (key remapping)
-type Getter<T> = {
+'''type Getter<T> = {
   [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];
 };
 
 const g: Getter<{ nama: string }> = {
   getNama: () => "Dewi",
-};
+};'''
 
 ## Security and Privacy
 readonly hanya berlaku saat kompilasi, bukan diperuntukkan perlindungan saat program berjalan.
@@ -74,4 +73,4 @@ Contain of information about technology spesification
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- W3school 
+- W3school: TS mapped types
