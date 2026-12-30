@@ -67,13 +67,6 @@ const kali: Operasi = (a, b) => a * b; // a dan b otomatis number
 
 • Jangan mencetak data pribadi atau password ke log.
 
-## Technical Summary
-none
-## Spesifications
-none
-
-## Compability
-none
 ## Reference
 list of reference for documentation compilation, Use APA Style of citation
 - ref 1
