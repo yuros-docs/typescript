@@ -89,6 +89,18 @@ Opsi `noImplicitAny` dan `strictNullChecks` aktif jika `strict: true` di `tsconf
 | *Framework Frontend (React, Vue, Angular, Svelte)* | Kompatibel Penuh | Mendukung penuh penggunaan special types, terutama unknown untuk penanganan error dan never untuk exhaustive checking. |
 | *Linter (ESLint / TypeScript-ESLint)* | Kompatibel Penuh | Menyediakan aturan khusus seperti @typescript-eslint/no-explicit-any untuk membatasi penggunaan any. |
 
+ ## Compability
+| Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
+| :--- | :--- | :--- |
+| **TypeScript 1.0+** | Kompatibel Penuh (`any`, `null`, `undefined`) | Tipe `any` sudah tersedia sejak rilis awal TypeScript. |
+| **TypeScript 2.0+** | Kompatibel Penuh (`never`, `strictNullChecks`) | Memperkenalkan tipe `never` serta opsi `--strictNullChecks` untuk keamanan `null` dan `undefined`. |
+| **TypeScript 3.0+** | Kompatibel Penuh (`unknown`) | Memperkenalkan tipe `unknown` sebagai alternatif yang lebih aman dibandingkan `any`. |
+| **JavaScript (ES5 / ES6+)** | Kompatibel Penuh (Compile-time only) | Seluruh anotasi *special types* akan dihapus saat proses kompilasi ke JavaScript; hanya nilai `null` dan `undefined` yang ada di *runtime*. |
+| **Node.js (v14+)** | Kompatibel Penuh | Dapat dijalankan setelah dikompilasi ke JS atau menggunakan *runner* seperti `ts-node`, `tsx`, atau Node.js *type-stripping*. |
+| **Browser Modern (Chrome, Firefox, Safari, Edge)** | Kompatibel Penuh | Browser mengeksekusi hasil kompilasi JavaScript tanpa memerlukan konfigurasi khusus. |
+| **Framework Frontend (React, Vue, Angular, Svelte)** | Kompatibel Penuh | Mendukung penuh penggunaan *special types*, terutama `unknown` untuk penanganan *error* dan `never` untuk *exhaustive checking*. |
+| **Linter (ESLint / TypeScript-ESLint)** | Kompatibel Penuh | Menyediakan aturan khusus seperti `@typescript-eslint/no-explicit-any` untuk membatasi penggunaan `any`. |
+
 ## Reference
 - W3Schools. (n.d.). TypeScript Special Types. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_special_types.php
 - Microsoft. (n.d.). Everyday types — TypeScript Handbook. TypeScript Documentation. https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
