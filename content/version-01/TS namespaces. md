@@ -12,23 +12,23 @@ description: Penjelasan TS Namespaces dalam bahasa Indonesia beserta contoh kode
 Namespace adalah wadah untuk mengelompokkan kode agar rapi dan nama tidak bentrok. Hanya anggota yang diberi export yang bisa diakses dari luar. Untuk proyek baru, ES Modules (import/export) lebih disarankan. Namespace masih berguna untuk kode lama dan deklarasi tipe global.
 
 ## Attribute
-Contain attribute of documentation
+fitur utama dari TS namespaces ialah namespace, export, alias, merging 
 
 ## Example
 berikut 5 contoh kode untuk TS namespaces
 
 ###  code snipet 1 Namespace dasar
-namespace Matematika {
+'''namespace Matematika {
   export const PI = 3.14;
   export function luasLingkaran(r: number) {
     return PI * r * r;
   }
 }
 
-console.log(Matematika.luasLingkaran(7));
+console.log(Matematika.luasLingkaran(7));'''
 
 ###  code snipet 2 Anggota privat
-namespace Bank {
+'''namespace Bank {
   const biayaAdmin = 2500;   // tidak di-export
   export function potong(saldo: number) {
     return saldo - biayaAdmin;
@@ -36,10 +36,10 @@ namespace Bank {
 }
 
 Bank.potong(100000);
-// Bank.biayaAdmin; // ERROR
+// Bank.biayaAdmin; // ERROR'''
 
 ###  code snipet 3 Namespace bersarang
-namespace Aplikasi {
+'''namespace Aplikasi {
   export namespace Util {
     export function log(pesan: string) {
       console.log(`[LOG] ${pesan}`);
@@ -47,10 +47,10 @@ namespace Aplikasi {
   }
 }
 
-Aplikasi.Util.log("Mulai");
+Aplikasi.Util.log("Mulai");'''
 
 ###  code snipet 4 Alias namespace
-namespace Perusahaan {
+'''namespace Perusahaan {
   export namespace Divisi {
     export class Tim {
       nama = "Backend";
@@ -59,10 +59,10 @@ namespace Perusahaan {
 }
 
 import Div = Perusahaan.Divisi;
-const tim = new Div.Tim();
+const tim = new Div.Tim();'''
 
 ###  code snipet 5 Penggabungan (merging)
-namespace Validasi {
+'''namespace Validasi {
   export const emailValid = (s: string) => s.includes("@");
 }
 namespace Validasi {
@@ -70,22 +70,24 @@ namespace Validasi {
 }
 
 Validasi.emailValid("a@b.com");
-Validasi.nimValid("12345");
+Validasi.nimValid("12345");'''
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+Anggota tanpa export tersembunyi dari luar, tetapi ini bukan pengamanan untuk rahasia.
 
 ## Technical Summary
-Contain of information about tecnical things
+Dikompilasi menjadi objek JavaScript.
 
 ## Spesifications
 Untuk proyek baru lebih disarankan ES Modules
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+|Teknologi |Keterangan|
+|----------|-----------|
+|ES Modules|Sebaiknya tidak dicampur tanpa alasan|
+|Node.js (jalankan .ts langsung)|Namespace berisi kode tidak didukung|
+|File .d.ts| Untuk deklarasi tipe global|
 
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- w3school
+- w3school: TS namespaces
