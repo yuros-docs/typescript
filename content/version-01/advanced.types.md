@@ -27,7 +27,7 @@ const k: Karyawan = { nama: "Sari", jabatan: "Programmer" };
 
 ###  code snipet 2
 Utility types Partial, Pick, Omit
-interface Produk {
+',interface Produk {
   id: number;
   nama: string;
   harga: number;
@@ -35,26 +35,26 @@ interface Produk {
 
 const ubahan: Partial<Produk> = { harga: 5000 };          // semua opsional
 const ringkas: Pick<Produk, "id" | "nama"> = { id: 1, nama: "Buku" };
-const baru: Omit<Produk, "id"> = { nama: "Pena", harga: 3000 };
+const baru: Omit<Produk, "id"> = { nama: "Pena", harga: 3000 };',
 
 
 ###  code snipet 3 Record
-type Hari = "senin" | "selasa";
+',type Hari = "senin" | "selasa";
 const jadwal: Record<Hari, string> = {
   senin: "Algoritma",
   selasa: "Basis Data",
-};
+};',
 
 ###  code snipet 4 Template literal type
-type Warna = "merah" | "biru";
+',type Warna = "merah" | "biru";
 type Ukuran = "kecil" | "besar";
 type Varian = `${Warna}-${Ukuran}`;
 
 const v: Varian = "biru-besar";
-// const x: Varian = "hijau-kecil"; // ERROR
+// const x: Varian = "hijau-kecil"; // ERROR:',
 
 ###  code snipet 5 Recursive type (tipe yang merujuk dirinya sendiri)
-type Folder = {
+',type Folder = {
   nama: string;
   isi: Folder[];
 };
@@ -62,7 +62,7 @@ type Folder = {
 const root: Folder = {
   nama: "kuliah",
   isi: [{ nama: "typescript", isi: [] }],
-};
+};',
 
 ## Security and Privacy
 
