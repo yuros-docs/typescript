@@ -20,28 +20,30 @@ fitur utamanya dari TS definitely @types ini ialah types/*, .d.ts, declare modul
 berikut 5 contoh kode dari TS definitely types
 
 ###  code snipet 1 Tipe untuk Express
-
-'''npm install express
-npm install --save-dev @types/express'''
-
+```ts
+npm install express
+npm install --save-dev @types/express
+```
 ###  code snipet 2 Tipe untuk Lodash
-
-'''npm install lodash
-npm install --save-dev @types/lodash'''
-
+```ts
+npm install lodash
+npm install --save-dev @types/lodash
+```
 ###  code snipet 3 Tipe untuk API Node.js
-
-'''npm install --save-dev @types/node
+```ts
+npm install --save-dev @types/node
 { "compilerOptions": { "types": ["node"] } }
-Catatan: mulai TypeScript 6.0, tipe global seperti Node perlu ditulis di types.''' 
-
+Catatan: mulai TypeScript 6.0, tipe global seperti Node perlu ditulis di types.
+```
 ###  code snipet 4 Tipe untuk jQuery
-
-'''npm install jquery
-npm install --save-dev @types/jquery'''
-
+```ts
+npm install jquery
+npm install --save-dev @types/jquery
+```
 ###  code snipet 5 Memeriksa apakah paket tipe tersedia
-'''npm view @types/cors'''
+```ts
+npm view @types/cors
+```
 
 ## Security and Privacy
 
@@ -62,6 +64,4 @@ Versi @types sebaiknya cocok dengan versi library
 | Library bertipe bawaan| tidak perlu types|
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- W3Schools. (n.d.). TypeScript definitely types.
+-W3Schools. (n.d.-p). TypeScript Definitely Typed. https://www.w3schools.com/typescript/typescript_definitely_typed.php
