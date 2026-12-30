@@ -17,8 +17,9 @@ Index Signatures: Saat digunakan pada objek dengan index signature, keyof mengem
 Keamanan Dinamis: Memastikan akses properti objek secara dinamis tetap aman secara tipe.
 
 ## Example
+
 ###  code snipet 1
-'''interface Person {
+```interface Person {
   name: string;
   age: number;
 }
@@ -27,30 +28,35 @@ function printPersonProperty(person: Person, property: keyof Person) {
   console.log(Mencetak properti ${property}: "${person[property]}");
 }
 let person = { name: "Aniisa", age: 22 };
-printPersonProperty(person, "name");'''
+printPersonProperty(person, "name");
+```
 
 ###  code snipet 2
-'''// Kombinasi keyof dengan Generics
+```// Kombinasi keyof dengan Generics
 function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
 }
-const nilai = getProperty(person, "age"); // Tipe otomatis: number'''
+const nilai = getProperty(person, "age"); // Tipe otomatis: number
+```
 
 ###  code snipet 3
-'''// keyof pada index signature
+```// keyof pada index signature
 type StringMap = { [key: string]: unknown };
 function createStringPair(property: keyof StringMap, value: string): StringMap {
   return { [property]: value };
-}'''
+}
+```
 
 ###  code snipet 4
-'''// Menggunakan keyof dengan typeof pada objek literal
+```// Menggunakan keyof dengan typeof pada objek literal
 const konfigurasi = { host: "localhost", port: 8080 };
-type ConfigKey = keyof typeof konfigurasi; // "host" | "port"'''
+type ConfigKey = keyof typeof konfigurasi; // "host" | "port"
+```
 
 ###  code snipet 5
-'''// Mencegah akses kunci yang tidak ada
-// printPersonProperty(person, "alamat"); // Error: Argument of type '"alamat"' is not assignable to parameter of type 'keyof Person'.'''
+```// Mencegah akses kunci yang tidak ada
+// printPersonProperty(person, "alamat"); // Error: Argument of type '"alamat"' is not assignable to parameter of type 'keyof Person'.
+```
 
 ## Security and Privacy
 - keyof hanya dicek saat kompilasi. Nama property dari pengguna atau API tetap harus divalidasi saat program berjalan.
