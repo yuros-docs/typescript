@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "explicit-&-inference"
+title: "typescript explicit & inference"
 group: "typescript"
 sorts: 1
 terms: "programing"
@@ -9,38 +9,41 @@ description: "rangkuman explicit inference"
 ---
 
 ## General
-Dalam TypeScript, Special Types adalah tipe data khusus yang tidak merujuk pada satu jenis nilai konkret seperti string, number, atau boolean, melainkan mewakili kondisi tertentu dalam sistem pengecekan tipe (type checking). 
+Dalam TypeScript, terdapat dua cara utama untuk menetapkan tipe data pada variabel: secara Eksplisit (Explicit) dan melalui Inferensi (Inference). Tipe eksplisit berarti pengembang menuliskan tipe data secara manual, sedangkan inferensi berarti TypeScript secara otomatis menebak tipe data berdasarkan nilai awal yang diberikan pada variabel tersebut.
+
+### Attribute
+Eksplisit (Explicit): Memberikan kejelasan tinggi dan memudahkan pembacaan kode, namun membutuhkan penulisan ekstra.
+Inferensi (Type Inference): Membuat kode lebih ringkas, namun bergantung pada nilai inisialisasi awal.
+Static Typing: Kedua metode ini diperiksa pada saat kompilasi (compile-time).
 
 ## Example
+
 ###  code snipet 1 explicit type
-',let nama: string = "Ani";
-let umur: number = 21;
-let aktif: boolean = true;
-let hobi: string[] = ["membaca", "menulis"];
-console.log(nilaiAcak);',
+'''// Tipe Eksplisit (Explicit)
+let namaLengkap: string = "Aniisa";
+let umur: number = 22;
+let aktif: boolean = true'''
 
 ###  code snipet 2 type inference
-',let kota = "Jakarta";    // string
-let nilai = 90;          // number
-let angka = [1, 2, 3];   // number[]',
+'''// Tipe Inferensi (Inference)
+let kota = "Tangerang"; // TypeScript otomatis menganggap ini bertipe string
+let tahun = 2026; // Otomatis bertipe number'''
 
 ###  code snipet 3 parameter dan return type pada function
-',function tambah(a: number, b: number): number {
-  return a + b;
-}',
+'''// Kesalahan tipe pada inferensi
+let skor = 100;
+// skor = "seratus"; // Error: Type 'string' is not assignable to type 'number'''
 
 ###  code snipet 4 error karena tipe tidak cocok
-',let skor = 80;       // number
-skor = "delapan";    // Error: string tidak bisa dimasukkan ke number
-namaPengguna = "Aniisa";
-console.log(dataKosong, statusAwal, namaPengguna);',
+'''// Inferensi pada nilai kembalian fungsi (return type)
+function tambah(a: number, b: number) {
+  return a + b; // Otomatis dianggap mengembalikan number
+}'''
 
 ###  code snipet 5 inference menghasilkan any
-',interface User {
-  nama: string;
-}
-const mentah = JSON.parse('{"nama":"Ani"}');        // any
-const user: User = JSON.parse('{"nama":"Ani"}');    // dianggap User, isinya tidak diperiksa',
+'''// Explicit lebih disarankan saat variabel tidak langsung diberi nilai
+let statusPekerjaan: string;
+statusPekerjaan = "Selesai"'''
 
 ## Security and Privacy
 1. any mematikan pengecekan tipe, jadi kesalahan bisa lolos sampai program berjalan.
