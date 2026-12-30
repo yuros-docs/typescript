@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "typescript specia types"
+title: "typescript special types"
 group: "typescript"
 sorts: 2
 terms: "programing"
