@@ -24,35 +24,41 @@ Special types adalah tipe dengan perilaku khusus di TypeScript:
 - undefined & null: Merepresentasikan ketiadaan nilai atau objek.
 
 ## Example
+
 ###  code snipet 1 any
-'''// Penggunaan any (menghindari pengecekan tipe)
+```// Penggunaan any (menghindari pengecekan tipe)
 let v: any = true;
 v = "string"; // Tidak ada error
-Math.round(v); // Tidak ada error saat kompilasi, berisiko saat runtime'''
+Math.round(v); // Tidak ada error saat kompilasi, berisiko saat runtime
+```
 
 ###  code snipet 2 unknown 
-'''// Penggunaan unknown (lebih aman)
+```// Penggunaan unknown (lebih aman)
 let w: unknown = 1;
 w = "string";
 if (typeof w === "string") {
   console.log(w.toUpperCase()); // Aman karena sudah dicek
-}'''
+}
+```
 
 ###  code snipet 3 never pada function
-'''// Penggunaan never
+```// Penggunaan never
 function gagal(pesan: string): never {
   throw new Error(pesan);
-}'''
+}
+```
 
 ###  code snipet 4 never untuk memastikan semua kasus ditangani
-'''// Penggunaan undefined dan null
+```// Penggunaan undefined dan null
 let y: undefined = undefined;
-let z: null = null;'''
+let z: null = null;
+```
 
 ###  code snipet 5 undefined dan null
-'''// Union dengan null/undefined (jika strictNullChecks aktif)
+```// Union dengan null/undefined (jika strictNullChecks aktif)
 let namaPengguna: string | null = null;
-namaPengguna = "Aniisa";'''
+namaPengguna = "Aniisa";
+```
 
 ### Technical summary
 Tipe unknown memaksa pengembang melakukan Type Narrowing (seperti typeof atau instanceof).
