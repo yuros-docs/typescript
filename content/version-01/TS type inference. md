@@ -13,38 +13,47 @@ Type inference adalah kemampuan TypeScript menebak tipe secara otomatis dari nil
 
 ## Attribute
 Contain attribute of documentation
+
 ## Example
 berikut 5 contoh kode dari TS type inference
 
 ###  code snipet 1 Inferensi variabel
-'''let kota = "Bandung";   // string
+```ts
+let kota = "Bandung";   // string
 let jumlah = 10;        // number
-// jumlah = "sepuluh";  // ERROR'''
+// jumlah = "sepuluh";  // ERROR
+```
 
 ###  code snipet 2
-'''Inferensi nilai kembalian fungsi
+```ts
+Inferensi nilai kembalian fungsi
 function tambah(a: number, b: number) {
   return a + b;          // hasil disimpulkan number
 }
 
-const total = tambah(2, 3);'''
+const total = tambah(2, 3);
+```
 
 ###  code snipet 3 Contextual typing pada callback
-'''const buah = ["apel", "mangga"];
+```ts
+const buah = ["apel", "mangga"];
 const panjang = buah.map((b) => b.length);   // b: string, panjang: number[]
-
+```
 ###  code snipet 4 Best common type
-const campur = [1, "dua", true];   // (string | number | boolean)[]'''
+```ts
+const campur = [1, "dua", true];   // (string | number | boolean)[]
+```
 
 ###  code snipet 5 Inferensi pada objek
-'''const buku = {
+```ts
+const buku = {
   judul: "Belajar TS",
   penulis: { nama: "Andi" },
 };
 
 buku.penulis.nama.toUpperCase();
-// buku.tahun;   // ERROR: properti tidak ada'''
-
+// buku.tahun;   // ERROR: properti tidak ada
+```
 ## Security and Privacy
 Data dari JSON.parse bertipe any, jadi beri tipe unknown lalu validasi.
 
@@ -52,14 +61,16 @@ Data dari JSON.parse bertipe any, jadi beri tipe unknown lalu validasi.
 Compiler menyimpulkan tipe dari nilai dan konteks
 
 ## Spesifications
-
-Contain of information about technology spesification
+none
 
 ## Compability
+|Teknologi|Keterangan|
+|---------|----------|
+|VS Code|Tipe hasil inferensi terlihat saat kursor diarahkan|
+|Generics|Argumen tipe bisa disimpulkan|
+|JavaScript|Inferensi juga membantu file .js di editor|
 
-Contain of compability of subject to another technology, using table for this kind of informtion.
+
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- w3school 
+-W3Schools. (n.d.-z). TypeScript type inference. https://www.w3schools.com/typescript/typescript_type_inference.php
