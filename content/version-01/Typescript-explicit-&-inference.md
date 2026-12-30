@@ -11,26 +11,18 @@ description: "rangkuman explicit inference"
 ## General
 Dalam TypeScript, Special Types adalah tipe data khusus yang tidak merujuk pada satu jenis nilai konkret seperti string, number, atau boolean, melainkan mewakili kondisi tertentu dalam sistem pengecekan tipe (type checking). 
 
-## Attribute
-none
-
 ## Example
-Setiap snippet berdiri sendiri.
-
 ###  code snipet 1 explicit type
 let nama: string = "Ani";
 let umur: number = 21;
 let aktif: boolean = true;
 let hobi: string[] = ["membaca", "menulis"];
-
 console.log(nilaiAcak);
-
 
 ###  code snipet 2 type inference
 let kota = "Jakarta";    // string
 let nilai = 90;          // number
 let angka = [1, 2, 3];   // number[]
-
 
 ###  code snipet 3 parameter dan return type pada function
 function tambah(a: number, b: number): number {
@@ -40,10 +32,8 @@ function tambah(a: number, b: number): number {
 ###  code snipet 4 error karena tipe tidak cocok
 let skor = 80;       // number
 skor = "delapan";    // Error: string tidak bisa dimasukkan ke number
-
 namaPengguna = "Aniisa";
 console.log(dataKosong, statusAwal, namaPengguna);
-
 
 ###  code snipet 5 inference menghasilkan any
 interface User {
@@ -66,7 +56,6 @@ const user: User = JSON.parse('{"nama":"Ani"}');    // dianggap User, isinya tid
 
 2. Gunakan inference untuk variabel yang langsung diberi nilai dan tipenya sudah jelas.
 
-
 ## Specifications
 
 | Spesifikasi | Keterangan |
@@ -81,10 +70,6 @@ const user: User = JSON.parse('{"nama":"Ani"}');    // dianggap User, isinya tid
 | File konfigurasi | `tsconfig.json` |
 | Opsi terkait | `strict`, `noImplicitAny` |
 | Batasan | `noImplicitAny` tidak melaporkan `any` dari `JSON.parse` |
-
-
-## Compability
-none
 
 ## Reference
 list of reference for documentation compilation, Use APA Style of citation
