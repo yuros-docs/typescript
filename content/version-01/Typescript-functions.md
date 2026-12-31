@@ -1,10 +1,10 @@
 ---
-date: 2026-12-24T09:00:00+00:00
-title: "functions"
+date: 2026-12-31T09:00:00+00:00
+title: "typescript functions"
 group: "typescript"
 sorts: 9
 terms: "programing"
-owner: aniisatushsofiyah
+owner: "aniisatushsofiyah"
 description: "rangkuman functions"
 ---
 
