@@ -1,10 +1,10 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: " typescript casting"
+title: "typescript casting"
 group: "typescript"
 sorts: 10
 terms: "programing"
-owner: aniisatushshofiyah
+owner: "aniisatushshofiyah"
 description: "rangkuman casting"
 ---
 
