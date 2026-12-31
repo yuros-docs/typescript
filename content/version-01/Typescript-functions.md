@@ -62,6 +62,10 @@ jumlah(1, 2, 3);       // 6
 ```type Operasi = (a: number, b: number) => number;
 const kali: Operasi = (a, b) => a * b; // a dan b otomatis number
 ```
+## Security and Privacy
+- Tipe parameter tidak memeriksa data saat program berjalan. Validasi masukan dari pengguna atau API.
+-  Hindari parameter tanpa tipe karena bisa menjadi any.
+- Jangan mencetak data pribadi atau password ke log.
 
 ## Technical Summary
 Jika return type tidak ditulis, TypeScript akan melakukan inferensi berdasarkan pernyataan return.
@@ -71,11 +75,6 @@ Parameter opsional harus selalu diletakkan setelah parameter wajib.
 Bahasa: TypeScript
 Fitur Utama: Typed Parameters, Return Types, Function Overloads
 Kata Kunci: void, never, =>
-
-## Security and Privacy
-- Tipe parameter tidak memeriksa data saat program berjalan. Validasi masukan dari pengguna atau API.
--  Hindari parameter tanpa tipe karena bisa menjadi any.
-- Jangan mencetak data pribadi atau password ke log.
 
 ## Compability
 | Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
