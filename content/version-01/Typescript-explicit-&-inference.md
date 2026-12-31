@@ -73,6 +73,18 @@ statusPekerjaan = "Selesai"
 | Opsi terkait | `strict`, `noImplicitAny` |
 | Batasan | `noImplicitAny` tidak melaporkan `any` dari `JSON.parse` |
 
+## Compability
+| Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
+| :--- | :--- | :--- |
+| **TypeScript 1.0+** | Kompatibel Penuh | Anotasi tipe eksplisit dan *type inference* dasar sudah tersedia sejak rilis awal TypeScript. |
+| **TypeScript 4.0+ / 5.x** | Kompatibel Penuh (Peningkatan) | Mendukung inferensi tipe yang lebih cerdas, termasuk untuk *const type parameters* dan ekspresi kompleks. |
+| **JavaScript (ES5 / ES6+)** | Kompatibel Penuh (Compile-time only) | Seluruh anotasi tipe eksplisit akan dihapus saat kompilasi ke JavaScript; tidak ada *overhead* di sisi *runtime*. |
+| **Node.js (v14+)** | Kompatibel Penuh | Dapat dijalankan setelah dikompilasi ke JS, atau langsung melalui *runner* seperti `ts-node`, `tsx`, maupun fitur *type-stripping*. |
+| **Browser Modern (Chrome, Firefox, Safari, Edge)** | Kompatibel Penuh | Browser hanya mengeksekusi hasil kompilasi JavaScript tanpa memerlukan dukungan tambahan. |
+| **Framework Frontend (React, Vue, Angular, Svelte)** | Kompatibel Penuh | Mendukung penuh inferensi tipe pada *props*, *state*, dan *hooks* maupun anotasi eksplisit untuk kontrak data yang ketat. |
+| **Linter (ESLint / TypeScript-ESLint)** | Kompatibel Penuh | Tersedia aturan seperti `@typescript-eslint/no-inferrable-types` untuk menjaga kode tetap bersih dari anotasi eksplisit yang tidak perlu. |
+| **Bundler (Vite, Webpack, esbuild)** | Kompatibel Penuh | Mendukung penghapusan anotasi tipe (*type stripping*) secara cepat saat proses *build* aplikasi. |
+
 ## Reference
 - W3Schools. (n.d.). TypeScript Explicit and Inference. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_explicit_inference.php
 - Microsoft. (n.d.). Everyday types — TypeScript Handbook. TypeScript Documentation. https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
