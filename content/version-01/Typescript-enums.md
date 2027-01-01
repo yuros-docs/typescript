@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "enums"
+title: "typescript enums"
 group: "typescript"
 sorts: 6
 terms: "programing"
@@ -9,105 +9,88 @@ description: "rangkuman enums"
 ---
 
 ## General
-# TypeScript: Enums
-
-## Pengertian
-Enum adalah kumpulan nilai konstan yang diberi nama.
-
-## Numeric Enum
-Secara default, nilainya mulai dari `0` lalu bertambah 1.
-
-```ts
-enum Arah { Utara, Timur, Selatan, Barat }
-console.log(Arah.Utara); // 0
-```
-
-## Mengatur Nilai Awal
-
-```ts
-enum Level { Mudah = 1, Sedang, Sulit }
-console.log(Level.Sulit); // 3
-```
-
-## Mengatur Semua Nilai
-
-```ts
-enum Status { Sukses = 200, TidakDitemukan = 404 }
-```
-
-## String Enum
-Nilainya berupa teks sehingga lebih mudah dibaca.
-
-```ts
-enum Warna {
-  Merah = "MERAH",
-  Biru = "BIRU"
-}
-let warna: Warna = Warna.Merah; // benar
-warna = "BIRU"; // Error
-```
-
-Sebaiknya jangan mencampur nilai angka dan teks dalam satu enum.
+Enum adalah kelas khusus di TypeScript yang merepresentasikan sekelompok konstanta (variabel yang tidak dapat diubah). Enum terbagi menjadi dua jenis utama: Numeric Enum dan String Enum.
 
 ## Attribute
-Contain attribute of documentation
+- Numeric Enums: Secara otomatis diberi nilai angka mulai dari 0 dan bertambah satu (auto-increment).
+- String Enums: Setiap anggota harus diinisialisasi dengan nilai string literal secara eksplisit.
+- Keterbacaan: Menggantikan magic numbers atau magic strings dengan nama yang deskriptif.
+
 ## Example
 
-Conain of example of code
-
 ###  code snipet 1
-enum Arah {
+```// Numeric Enum (Default mulai dari 0)
+enum ArahMataAngin {
   Utara,
   Timur,
   Selatan,
   Barat
 }
-let arahJalan: Arah = Arah.Timur; // 1
-
+let arahSekarang = ArahMataAngin.Utara; // 0
+```
 
 ###  code snipet 2
-enum StatusKode {
-  Sukses = 200,
-  TidakDitemukan = 404,
-  KesalahanServer = 500
+```// Numeric Enum dengan nilai awal kustom
+enum StatusCode {
+  NotFound = 404,
+  Success = 200,
+  Accepted = 202,
+  BadRequest = 400
 }
+console.log(StatusCode.Success); // 200
+```
 
 ###  code snipet 3
-enum Peran {
-  Admin = "ADMIN",
-  Editor = "EDITOR",
-  Pengunjung = "GUEST"
+```// String Enum
+enum Warna {
+  Merah = "RED",
+  Hijau = "GREEN",
+  Biru = "BLUE"
 }
+let warnaFavorit: Warna = Warna.Biru;
+```
 
 ###  code snipet 4
-const peranAktif: Peran = Peran.Editor;
-console.log(peranAktif); // "EDITOR"
+```// Enum sebagai parameter fungsi
+function tanganiStatus(status: StatusCode) {
+  if (status === StatusCode.Success) {
+    console.log("Permintaan berhasil!");
+  }
+}
+```
 
 ###  code snipet 5
-enum Level {
-  Rendah = 1,
-  Tinggi = 2
+```// Const Enum (optimasi ukuran kode JS)
+const enum Role {
+  Admin = "ADMIN",
+  User = "USER"
 }
-console.log(Level[1]); // "Rendah"
+let peran = Role.Admin;
+```
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+Menggunakan Enum untuk peran pengguna (roles) atau kode status mencegah kesalahan ketik (typo) dalam pemeriksaan hak akses (authorization) yang dapat menyebabkan celah keamanan.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+Berbeda dengan fitur TypeScript lainnya yang dihapus saat kompilasi, Enum menghasilkan objek JavaScript aktual saat runtime (kecuali const enum).
+Numeric Enum mendukung reverse mapping (mendapatkan nama kunci dari nilainya).
 
 ## Spesifications
-
-Contain of information about technology spesification
+Bahasa: TypeScript
+Jenis Enum: Numeric, String, Heterogeneous, Const Enum
+Output JS: Objek IIFE (Immediately Invoked Function Expression)
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+| Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
+| :--- | :--- | :--- |
+| **TypeScript 0.8+** | Kompatibel Penuh | Mendukung *numeric enums* dan *const enums* sejak versi awal pengembangan TypeScript. |
+| **TypeScript 2.4+** | Kompatibel Penuh | Memperkenalkan dukungan untuk *string enums* yang nilainya lebih mudah dibaca saat *debugging*. |
+| **JavaScript (ES5 / ES6+)** | Kompatibel Penuh (Dengan *Runtime Overhead*) | Berbeda dengan tipe lain, *regular enum* dikompilasi menjadi objek JavaScript (IIFE) di *runtime*. `const enum` akan dihapus dan nilainya langsung di-*inline*. |
+| **Node.js (v14+)** | Kompatibel Penuh (Perlu Kompilasi) | Dapat dijalankan setelah dikompilasi ke JS. Pada mode *type-stripping* bawaan Node.js terbaru, *regular enum* tidak didukung secara langsung tanpa *transpiler* seperti `tsc`, `ts-node`, atau `tsx`. |
+| **Babel / SWC / esbuild** | Kompatibel Terbatas | Mendukung *regular enum*, namun memiliki batasan pada *const enum* dan *cross-file enum* saat kompilasi per-file (`isolatedModules: true`). |
+| **Browser Modern (Chrome, Firefox, Safari, Edge)** | Kompatibel Penuh | Browser mengeksekusi hasil kompilasi objek JavaScript tanpa memerlukan konfigurasi tambahan. |
+| **Framework Frontend (React, Vue, Angular, Svelte)** | Kompatibel Penuh | Dapat digunakan langsung untuk manajemen *state*, status UI, atau *routing* di seluruh *framework* modern. |
+| **Linter (ESLint / TypeScript-ESLint)** | Kompatibel Penuh | Menyediakan aturan khusus seperti `@typescript-eslint/no-duplicate-enum-values` dan `prefer-literal-enum-member`. |
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Enums. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_enums.php
