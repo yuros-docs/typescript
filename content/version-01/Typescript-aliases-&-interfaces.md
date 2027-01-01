@@ -1,122 +1,87 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "Aliases-&-interfaces"
+title: "typescript aliases & interfaces"
 group: "typescript"
 sorts: 7
 terms: "programing"
 owner: "aniisatushshofiyah"
 description: "rangkuman aliases interfaces"
 ---
-
+ 
 ## General
-# TypeScript: Type Aliases & Interfaces
-
-## Type Alias
-Memberi nama pada sebuah tipe agar bisa dipakai ulang.
-
-```ts
-type ID = number;
-type Status = "sukses" | "gagal"; // union
-```
-
-## Interface
-Mendefinisikan bentuk object.
-
-```ts
-interface User {
-  id: ID;
-  nama: string;
-}
-const user: User = { id: 1, nama: "Budi" };
-```
-
-## Extending
-Interface baru bisa mewarisi properti interface lain.
-
-```ts
-interface Admin extends User {
-  level: number;
-}
-```
-
-## Intersection
-Type alias bisa digabung dengan `&`.
-
-```ts
-type Member = User & { aktif: boolean };
-```
-
-## Declaration Merging
-Interface dengan nama sama akan digabung. Type alias tidak bisa.
-
-```ts
-interface Buku { judul: string }
-interface Buku { harga: number }
-// Buku punya judul dan harga
-```
-
-## Kapan Dipakai?
-- **interface:** bentuk object.
-- **type:** union, intersection, dan tipe primitif.
+TypeScript memungkinkan pembuatan definisi tipe kustom yang dapat digunakan kembali melalui Type Aliases (type) dan Interfaces (interface). Keduanya membantu menjaga konsistensi struktur data di seluruh aplikasi.
 
 ## Attribute
-Contain attribute of documentation
+Type Alias: Dapat digunakan untuk tipe primitif, union, tuple, dan objek.
+Interface: Dirancang khusus untuk mendefinisikan struktur objek dan mendukung pewarisan (inheritance) dengan extends.
+Declaration Merging: interface dapat digabungkan jika dideklarasikan ulang dengan nama yang sama, sedangkan type tidak bisa.
+
 ## Example
 
-Conain of example of code
-
 ###  code snipet 1
-type IDPengguna = string | number;
-let id: IDPengguna = "USR-01";
+```// Type Alias untuk tipe primitif
+type ID = string | number;
+let userId: ID = "USR-01";
+```
 
 ###  code snipet 2
-type Mahasiswa = {
-  nama: string;
-  nim: string;
-};
-const mhs: Mahasiswa = { nama: "Dina", nim: "123456" };
+```// Interface untuk objek
+interface PersegiPanjang {
+  tinggi: number;
+  lebar: number;
+}
+const kotak: PersegiPanjang = { tinggi: 20, lebar: 10 };
+```
 
 ###  code snipet 3
-interface Kendaraan {
-  merek: string;
-  tahun: number;
+```// Pewarisan (Extending) Interface
+interface KotakBerwarna extends PersegiPanjang {
+  warna: string;
 }
-const mobil: Kendaraan = { merek: "Toyota", tahun: 2024 };
+const kotakMerah: KotakBerwarna = { tinggi: 10, lebar: 10, warna: "merah" };
+```
 
 ###  code snipet 4
-interface Hewan {
-  nama: string;
-}
-interface Kucing extends Hewan {
-  warnaBulu: string;
-}
-const kucingSaya: Kucing = { nama: "Mochi", warnaBulu: "Putih" };
+```// Type Alias untuk objek dengan intersection (&)
+type Hewan = { nama: string };
+type Kucing = Hewan & { suara: string };
+const kucingSaya: Kucing = { nama: "Milo", suara: "Meong" };
+```
 
 ###  code snipet 5
-type Bernama = { nama: string };
-type Berumur = { umur: number };
-type Orang = Bernama & Berumur;
-const orang: Orang = { nama: "Tari", umur: 20 };
+```// Declaration Merging pada Interface
+interface Pengguna {
+  nama: string;
+}
+interface Pengguna {
+  email: string;
+}
+const p: Pengguna = { nama: "Aniisa", email: "aniisa@contoh.com" };
+```
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+Penggunaan interface atau type sebagai kontrak data memastikan tidak ada data sensitif atau properti tak dikenal yang lolos ke lapisan logika bisnis atau dikirim ke client tanpa sengaja.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+- Baik type maupun interface bersifat zero-cost abstraction (dihapus seluruhnya saat dikompilasi ke JavaScript).
+- Disarankan menggunakan interface untuk kontrak API/OOP dan type untuk union atau utility types.
 
 ## Spesifications
-
-Contain of information about technology spesification
+Bahasa: TypeScript
+Kata Kunci: type, interface, extends
+Paradigma: Contract-based Programming
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+| Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
+| :--- | :--- | :--- |
+| **TypeScript 1.0+** | Kompatibel Penuh (`interface`) | `interface` sudah tersedia sejak rilis awal TypeScript untuk mendefinisikan struktur objek. |
+| **TypeScript 1.4+** | Kompatibel Penuh (`type`) | Memperkenalkan *Type Aliases* (`type`) untuk memberi nama pada tipe data primitif, *union*, *tuple*, maupun objek. |
+| **TypeScript 2.0–4.x+** | Kompatibel Penuh | Mendukung fitur lanjutan seperti *discriminated unions*, *mapped types*, *conditional types*, dan *recursive type aliases*. |
+| **JavaScript (ES5 / ES6+)** | Kompatibel Penuh (Compile-time only) | Seluruh deklarasi `type` dan `interface` dihapus sepenuhnya saat kompilasi ke JavaScript sehingga tidak membebani ukuran file *runtime*. |
+| **Node.js (v14+)** | Kompatibel Penuh | Dapat digunakan setelah dikompilasi ke JS atau dijalankan langsung melalui *runner* seperti `ts-node`, `tsx`, atau Node.js *type-stripping*. |
+| **Browser Modern (Chrome, Firefox, Safari, Edge)** | Kompatibel Penuh | Browser hanya mengeksekusi hasil kompilasi JavaScript tanpa memerlukan konfigurasi khusus. |
+| **Framework Frontend (React, Vue, Angular, Svelte)** | Kompatibel Penuh | Digunakan secara luas untuk mendefinisikan tipe *props*, *state*, *model data
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Aliases and Interfaces. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_aliases_and_interfaces.php
 
