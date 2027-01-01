@@ -7,7 +7,7 @@ terms: "programing"
 owner: "aniisatushshofiyah"
 description: "rangkuman aliases interfaces"
 ---
-
+ 
 ## General
 TypeScript memungkinkan pembuatan definisi tipe kustom yang dapat digunakan kembali melalui Type Aliases (type) dan Interfaces (interface). Keduanya membantu menjaga konsistensi struktur data di seluruh aplikasi.
 
