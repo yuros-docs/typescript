@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+00:00
-title: "basic-generich"
+title: "typescript basic generich"
 group: "typescript"
 sorts: 12
 terms: "programing"
@@ -9,111 +9,78 @@ description: "rangkuman basic generics"
 ---
 
 ## General
-# TypeScript: Basic Generics
-
-## Pengertian
-Generic adalah "variabel tipe", sehingga kode bisa dipakai ulang untuk berbagai tipe. Biasanya ditulis `<T>`.
-
-## Generic Function
-
-```ts
-function pasangan<S, T>(a: S, b: T): [S, T] {
-  return [a, b];
-}
-pasangan<string, number>("Budi", 20);
-pasangan("Ani", true); // tipe ditebak otomatis
-```
-
-## Generic Class
-
-```ts
-class Kotak<T> {
-  constructor(private isi: T) {}
-  ambil(): T {
-    return this.isi;
-  }
-}
-const k = new Kotak<number>(10);
-```
-
-## Generic Type Alias
-
-```ts
-type Bungkus<T> = { nilai: T };
-const data: Bungkus<string> = { nilai: "halo" };
-```
-
-## Default Type
-Dipakai jika tipe tidak ditentukan dan tidak bisa ditebak.
-
-```ts
-type Hasil<T = string> = { data: T };
-const h: Hasil = { data: "ok" };
-```
-
-## Constraint dengan extends
-Membatasi tipe yang boleh dipakai.
-
-```ts
-function cetak<T extends string | number>(nilai: T): T {
-  console.log(nilai);
-  return nilai;
-}
-cetak(true); // Error
-```
+Generics memungkinkan pengembang membuat type variables (variabel tipe, biasanya ditulis <T>) yang dapat digunakan untuk membuat komponen kode yang bekerja pada berbagai tipe data tanpa kehilangan keamanan tipe (type-safety).
 
 ## Attribute
-Contain attribute of documentation
+Reusability: Satu fungsi atau class dapat melayani banyak tipe data.
+Type Safety: Tidak perlu mengorbankan keamanan tipe dengan menggunakan any.
+Constraints (extends): Membatasi tipe generic agar hanya menerima tipe tertentu.
+
 ## Example
 
-Conain of example of code
-
 ###  code snipet 1
-function bungkusNilai<T>(nilai: T): T {
-  return nilai;
+```// Fungsi Generic sederhana
+function createPair<S, T>(v1: S, v2: T): [S, T] {
+  return [v1, v2];
 }
-const hasilTeks = bungkusNilai<string>("Belajar");
+console.log(createPair<string, number>("hello", 42));
+```
 
 ###  code snipet 2
-function ambilPertama<T>(arr: T[]): T | undefined {
-  return arr[0];
+```// Class Generic
+class NamedValue<T> {
+  private _value: T | undefined;
+  constructor(private name: string) {}
+  public setValue(value: T) { this._value = value; }
+  public getValue(): T | undefined { return this._value; }
 }
-const angkaPertama = ambilPertama([10, 20, 30]); // T disimpulkan sebagai number
+```
 
 ###  code snipet 3
-function buatPasangan<K, V>(kunci: K, nilai: V): { kunci: K; nilai: V } {
-  return { kunci, nilai };
-}
+```// Type Alias dengan Generic
+type Wrapped<T> = { value: T };
+const wrappedValue: Wrapped<number> = { value: 10 };
+```
 
 ###  code snipet 4
-interface Kotak<T> {
-  isi: T;
-}
-const kotakAngka: Kotak<number> = { isi: 99 };
-
-###  code snipet 5
+```// Generic dengan Constraint (extends)
 function cetakPanjang<T extends { length: number }>(item: T): number {
   return item.length;
 }
+cetakPanjang("Halo"); // Valid
+```
+
+###  code snipet 5
+```// Default Value pada Generic
+interface Kotak<T = string> {
+  isi: T;
+}
+const kotakDefault: Kotak = { isi: "Teks" };
+```
 
 ## Security and Privacy
-
-Contain of information about security and privacy
+Generics menggantikan kebutuhan akan tipe any pada kode yang fleksibel, sehingga integritas dan keamanan tipe data tetap terjaga di seluruh alur aplikasi.
 
 ## Technical Summary
-Contain of information about tecnical things
-
+Tipe generic <T> diinferensi secara otomatis oleh TypeScript saat fungsi dipanggil jika tidak disebutkan secara eksplisit.
+Menghasilkan kode JavaScript tanpa overhead tambahan saat runtime.
 
 ## Spesifications
-
-Contain of information about technology spesification
+Bahasa: TypeScript
+Sintaks: <T>, <K, V>, <T extends U>
+Konsep: Parametric Polymorphism
 
 ## Compability
-
-Contain of compability of subject to another technology, using table for this kind of informtion.
+| Teknologi / Lingkungan | Status Kompatibilitas | Keterangan |
+| :--- | :--- | :--- |
+| **TypeScript 1.0+** | Kompatibel Penuh | Dukungan dasar *generics* pada fungsi, *interface*, dan *class* sudah tersedia sejak rilis awal TypeScript. |
+| **TypeScript 2.3+** | Kompatibel Penuh (Default Type Parameters) | Mendukung nilai *default* untuk parameter tipe generik (misalnya `<T = string>`). |
+| **TypeScript 5.0+** | Kompatibel Penuh (`const` Type Parameters) | Memperkenalkan modifier `const` pada parameter tipe generik (`<const T>`) untuk inferensi nilai literal yang lebih akurat. |
+| **JavaScript (ES5 / ES6+)** | Kompatibel Penuh (Compile-time only) | Seluruh sintaks *generics* (`<T>`, `extends`, dll.) akan dihapus sepenuhnya (*type erasure*) saat dikompilasi ke JavaScript. |
+| **Node.js (v14+)** | Kompatibel Penuh | Dapat dijalankan setelah proses kompilasi ke JS atau langsung menggunakan *runner* seperti `ts-node`, `tsx`, atau dukungan *type-stripping* bawaan Node.js. |
+| **Browser Modern (Chrome, Firefox, Safari, Edge)** | Kompatibel Penuh | Browser hanya mengeksekusi kode JavaScript hasil kompilasi sehingga tidak ada kendala kompatibilitas. |
+| **Framework Frontend (React, Vue, Angular, Svelte)** | Kompatibel Penuh | Sangat umum digunakan untuk membuat komponen *reusable*, *custom hooks*, dan *props* yang bersifat dinamis namun tetap *type-safe*. |
+| **Linter (ESLint / TypeScript-ESLint)** | Kompatibel Penuh | Mendukung aturan validasi untuk menjaga konsistensi penulisan dan mencegah parameter generik yang tidak terpakai. |
 
 ## Reference
-
-list of reference for documentation compilation, Use APA Style of citation
-- ref 1
 - W3Schools. (n.d.). TypeScript Basic Generics. Diakses pada 29 Desember 2026, dari https://www.w3schools.com/typescript/typescript_basic_generics.php
